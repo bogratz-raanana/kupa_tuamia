@@ -380,10 +380,12 @@ function ask(msg,input){return new Promise(res=>{const ov=document.createElement
   ov.onclick=e=>{const b=e.target.closest('[data-r]');if(!b&&e.target!==ov)return;ov.remove();const ok=b&&b.dataset.r==='1';res(input?(ok?i.value:null):ok)}})}
 function alert(m){toast(m)}
 
-/* ============ שכבת נתונים: Apps Script או מקומי ============ */
+/* ============ שכבת נתונים: Supabase, Apps Script או מקומי (הדגמה) ============ */
 const IS_GAS=typeof google!=='undefined'&&google.script&&google.script.run;
-/* שרת Supabase. המפתח הציבורי (publishable) בטוח לשימוש בדפדפן: כל הגישה עוברת דרך פונקציות kupa_* בלבד */
-const SB=/*SB-CONFIG*/{url:'https://kiqbnvhuncjcemlgojhx.supabase.co',key:'sb_publishable_BodkgropLiX9I7RkQa2tLA_wWREJGTk'}/*/SB-CONFIG*/;
+/* שרת Supabase. בקובץ המקור זה null (מצב הדגמה). scripts/dev.mjs ו-scripts/build.mjs מחליפים את הערך
+   לפי KUPA_BACKEND, SUPABASE_URL ו-SUPABASE_PUBLISHABLE_KEY. המפתח הציבורי (publishable) בטוח לדפדפן:
+   כל הגישה עוברת דרך פונקציות kupa_* בלבד (supabase/migrations) */
+const SB=/*SB-CONFIG*/null/*/SB-CONFIG*/;
 const SERVER=!IS_GAS&&!!SB&&!/[?&]demo/.test(location.search);
 const RPC={getBootstrap:['kupa_get_bootstrap',[]],checkPin:['kupa_check_pin',['p_pin']],saveSettings:['kupa_save_settings',['p_pin','p_settings']],
   openEvent:['kupa_open_event',['p_pin','p_event']],updateEvent:['kupa_update_event',['p_pin','p_id','p_patch']],applyOps:['kupa_apply_ops',['p_ops']],

@@ -1,2 +1,4 @@
 .env*.local
 .release-mode
+node_modules/
+dist/
