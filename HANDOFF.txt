@@ -1,0 +1,134 @@
+HANDOFF - Kupat Taamimiya (קופת טועמיה)
+Last updated: 2026-12-09
+Owner: Shalev (bogratz-raanana org). Boss / stakeholder: Rabbi Or.
+
+=====================================================================
+1. WHAT THIS IS
+=====================================================================
+A cashier + entrance-registration system for "Taamimiya" (טועמיה), the weekly
+Thursday-evening Torah event of the Ra'anana army-graduates beit midrash
+(בית המדרש לבוגרי צבא רעננה). Two lectures per evening (21:15, 22:15), ~250 people.
+
+Users and screens (hash routes in the single page app):
+  #home      main menu
+  #open      manager opens an evening (date, price default 15 NIS, rabbis, times, accent colour)
+  #cashier   the 2 cashier phones. Each phone is fixed to the men's or women's station.
+             Pay buttons: cash / Bit / credit / free. Long-press = quick group. "+group", undo,
+             "opposite gender" button (בחורה בקופת הגברים / בחור בקופת הנשים).
+             Shows "open payment requests" (people who self-registered and have a 3-digit code).
+  #kiosk     wall iPad for NEW people: gender, how they arrived, region, age, yeshiva (men),
+             how they want to pay -> gets a 3-digit code, tells it to the cashier.
+  #join      same flow on the person's own phone (QR code on the home screen).
+  #live      manager live board (rate, men/women donut, cost coverage gauge, money by method)
+  #close     closing the evening: reconcile cash / Bit / Tranzila credit vs system, costs,
+             net cost per attendee, CSV export
+  #report    monthly report (arrival sources, rabbis who bring audience, region, age,
+             yeshiva share, arrival timing relative to the two lectures)
+  #settings  default price, lecture times, manager PIN, Bit link, default costs, yeshiva list
+
+Privacy rule (important): records are anonymous. NO names, NO phone numbers. Keep it that way.
+
+=====================================================================
+2. ARCHITECTURE
+=====================================================================
+- One file: src/index.html  (vanilla JS + CSS, RTL Hebrew, no build step, no framework).
+- Offline-first: every action is queued in localStorage (key tk_queue) and synced every
+  4 seconds (ops {t:'add'} / {t:'patch'}). If the network drops the cashier keeps working.
+- Three backends, picked automatically in index.html:
+    * Supabase RPC (production)   - SERVER = true when SB config is present and no ?demo
+    * LocalBackend (localStorage) - demo mode. Open src/index.html?demo  (this is what you use locally)
+    * Google Apps Script          - src/Code.gs, an older alternative. NOT used in production.
+- Supabase project "tuamia" (ref kiqbnvhuncjcemlgojhx). Own schema "kupa", RLS on, no direct
+  table access. Everything goes through security-definer functions exposed as public.kupa_*
+  (kupa_get_bootstrap, kupa_check_pin, kupa_save_settings, kupa_open_event, kupa_update_event,
+  kupa_apply_ops, kupa_get_event_state, kupa_get_report, kupa_get_entry_status).
+  The manager PIN is checked inside the DB. kupa_apply_ops only accepts patch keys:
+  voided, payMethod, amount, paidTs, paidBy, source, rabbi, updatedTs.
+  Only one open evening is allowed (partial unique index).
+  The publishable key inside index.html is meant for browsers; it is safe to ship.
+- Hosting: Vercel project "taamimiya-kupa", live at https://taamimiya-kupa.vercel.app
+  The live deployment was made from this GitHub repo (main branch, root directory = src).
+
+=====================================================================
+3. HOW TO WORK LOCALLY (start here)
+=====================================================================
+  git clone https://github.com/bogratz-raanana/kupa_tuamia
+  cd kupa_tuamia/src
+  python3 -m http.server 8765        (or any static server)
+  open http://localhost:8765/index.html?demo
+
+Demo mode needs nothing else. To see the cashier <-> kiosk sync, open #cashier and #kiosk
+in two tabs. Settings -> "load 4 sample evenings" fills the reports.
+
+Tests (Playwright, Python): tests/smoke2.py is the main regression flow, tests/shots_vec.py
+takes screenshots of every screen. They expect the server above on port 8765.
+  pip install playwright && playwright install chromium
+  python3 tests/smoke2.py        -> should end with "ERRORS: none"
+
+Working rules we follow (also in CLAUDE.md):
+  * Local first. Do not deploy or touch the remote Supabase while iterating.
+  * Ideas go to the parking lot in SPEC.md, not straight into code.
+  * Each of you works on your own branch and merges to main by pull request.
+    index.html is one big file, so keep changes small and pull often to avoid conflicts.
+  * Hebrew UI text must be polished, natural Hebrew.
+  * RTL details: wrap LTR fragments (ages like 18-21, numbers) with iso() or <bdi dir="ltr">.
+
+=====================================================================
+4. WHAT IS DONE (all of it is live on Vercel)
+=====================================================================
+- Full cashier flow, groups, undo, opposite-gender entries, payment requests by 3-digit code.
+- Kiosk + phone self-registration; returning people are NOT asked "how did you arrive".
+- Closing evening, reconciliation, monthly reports, CSV export, manager live board.
+- Server persistence (Supabase) with PIN-protected admin functions.
+- 10 UX improvements: sticky thumb-reach pay bar, wake lock, vibration/flash feedback,
+  top undo toast, other-side mode frame, long-press quick group, number keypad, dark mode,
+  kiosk start screen, idle bar, popular yeshivot + fuzzy search, offline banner.
+- Colourful vector design: one fixed colour per meaning (cash green, Bit blue, credit purple,
+  free gold, men teal, women pink), duotone inline-SVG icons, two "doors" for choosing the
+  station, tappable region map, entry-ticket card with "paid" stamp, confetti, progress ring,
+  donut + gauge on the live board, empty-state illustrations, evening accent colour.
+- Removed the drawn arches in the background; yeshiva list uses a generic yeshiva icon.
+
+=====================================================================
+5. OPEN ITEMS / KNOWN GAPS (in rough priority)
+=====================================================================
+1. MANAGER PIN IS NOT SET on the live app. Until it is set (Settings -> manager code),
+   anyone with the URL can open/close evenings and read reports. Set it before sharing the link.
+2. A leftover TEST evening (2026-12-09, price 0, no rabbis) may still be open on the live
+   server. It blocks opening a real evening. Close it (Close evening) or delete the row.
+3. DB schema is NOT in this repo. The schema "kupa" and the kupa_* functions were applied
+   directly to Supabase. Export them (Supabase SQL editor / supabase db dump --schema kupa)
+   into supabase/migrations/ so the project can be rebuilt and reviewed.
+4. "Evening accent colour": works in the demo; not verified that the server stores the new
+   field (accent) on the event. If it does not, the colour simply does not show on other devices.
+5. Progress ring on the cashier compares to an average saved only on the device that opened
+   the reports (localStorage tk_avg). Should come from the server.
+6. Yeshiva logos: we use a generic icon. Real logos need files supplied by Shalev
+   (copyright - do not scrape them). The 44-name yeshiva list was compiled without external
+   verification - Shalev should review it (Settings -> yeshiva list, or DEFAULT_YESHIVOT).
+7. Not tested on real hardware: long-press + vibration on a real phone, wake lock on the iPad.
+8. CSV download does not work inside the Claude artifact viewer; it works on Vercel.
+9. Self-pay on the iPad (NFC / Tranzila terminal) is deliberately NOT built - there is no
+   terminal yet. For now new people are sent to the cashier with their code.
+10. Anyone with the URL can add entry rows (accepted risk for now).
+11. DEPLOY.md / README.md describe the old Apps Script route. SPEC.md needs a refresh for
+    Supabase + Vercel. Update them.
+12. Nice to have: connect the GitHub repo to the Vercel project so pushes to main deploy
+    automatically (today a deploy is triggered manually).
+
+Before the first real Thursday: run a full trial evening with the 2 cashier phones and the
+iPad (home screen shortcut, guided access on the iPad), set the PIN, close the test evening.
+
+=====================================================================
+6. FILE MAP
+=====================================================================
+  src/index.html      the whole app
+  src/Code.gs         Apps Script backend (alternative, unused)
+  tests/              Playwright smoke + screenshot scripts
+  SPEC.md             product spec + parking lot for ideas
+  DEPLOY.md           deployment notes (partly outdated, see item 11)
+  CLAUDE.md, .claude/ working rules and a hook that blocks accidental deploys
+  scripts/            env check + verify helpers from the local-first template
+  HANDOFF.txt         this file
+
+Questions about product decisions (prices, flows, wording): ask Shalev. He talks to Rabbi Or.

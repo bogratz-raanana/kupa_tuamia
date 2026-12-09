@@ -1,0 +1,42 @@
+from playwright.sync_api import sync_playwright
+import os
+U='http://localhost:8765/index.html?demo'
+os.makedirs('/home/claude/vshots',exist_ok=True)
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    ctx=b.new_context(viewport={'width':390,'height':800},device_scale_factor=2)
+    pg=ctx.new_page();errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+    pg.goto(U+'#home');pg.wait_for_timeout(600)
+    pg.screenshot(path='/home/claude/vshots/01_home_noevent.png')
+    pg.goto(U+'#open');pg.wait_for_timeout(400)
+    pg.click('#o_acc [data-a="1"]');pg.screenshot(path='/home/claude/vshots/02_open.png')
+    pg.fill('#o_r1','הרב כהן');pg.fill('#o_r2','הרב לוי');pg.click('#o_go');pg.wait_for_timeout(600)
+    pg.screenshot(path='/home/claude/vshots/03_home.png')
+    pg.evaluate("location.hash='#cashier'");pg.wait_for_timeout(400)
+    pg.screenshot(path='/home/claude/vshots/04_pickside.png')
+    pg.click('[data-s="m"]');pg.wait_for_timeout(300)
+    for i in range(3): pg.click('[data-pay="cash"]')
+    pg.click('[data-pay="bit"]');pg.wait_for_timeout(300)
+    pg.screenshot(path='/home/claude/vshots/05_cashier.png')
+    # kiosk in second page
+    k=ctx.new_page();k.on('pageerror',lambda e:errs.append(str(e)))
+    k.goto(U+'#kiosk');k.wait_for_timeout(500);k.screenshot(path='/home/claude/vshots/06_kstart.png')
+    k.click('[data-k="start"]');k.wait_for_timeout(200);k.screenshot(path='/home/claude/vshots/07_gender.png')
+    k.click('[data-v="f"]');k.wait_for_timeout(200);k.screenshot(path='/home/claude/vshots/08_source.png')
+    k.click('[data-v="friend"]');k.wait_for_timeout(200);k.screenshot(path='/home/claude/vshots/09_region.png')
+    k.click('g[data-v="center"]');k.wait_for_timeout(200);k.screenshot(path='/home/claude/vshots/10_age.png')
+    k.click('[data-v="22–25"]') if k.query_selector('[data-v="22–25"]') else k.click('.kopt.ag >> nth=2')
+    k.wait_for_timeout(200);k.screenshot(path='/home/claude/vshots/11_pay.png')
+    k.click('[data-v="bit"]');k.wait_for_timeout(900);k.screenshot(path='/home/claude/vshots/12_done.png')
+    # male yeshiva
+    k.click('[data-k="restart"]');k.wait_for_timeout(300);k.click('[data-k="start"]');k.click('[data-v="m"]');k.click('[data-v="wa_group"]');k.click('[data-v="north"]' if False else 'g[data-v="north"]');k.click('.kopt.ag >> nth=1');k.wait_for_timeout(200)
+    k.screenshot(path='/home/claude/vshots/13_yeshiva.png')
+    pg.bring_to_front();pg.wait_for_timeout(5000);pg.screenshot(path='/home/claude/vshots/14_cashier_pending.png')
+    pg.evaluate("location.hash='#live'");pg.wait_for_timeout(700);pg.screenshot(path='/home/claude/vshots/15_live.png',full_page=True)
+    pg.evaluate("location.hash='#settings'");pg.wait_for_timeout(300)
+    pg.click('#s_demo');pg.wait_for_timeout(900);pg.screenshot(path='/home/claude/vshots/16_report.png',full_page=True)
+    pg.evaluate("document.documentElement.dataset.theme='dark'");pg.screenshot(path='/home/claude/vshots/17_report_dark.png')
+    k.bring_to_front();k.evaluate("document.documentElement.dataset.theme='dark'");k.screenshot(path='/home/claude/vshots/18_kiosk_dark.png')
+    print('ERR',errs)
+    b.close()
