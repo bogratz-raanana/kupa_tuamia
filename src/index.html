@@ -41,10 +41,7 @@ input,select,textarea{font:inherit;color:inherit}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
 .pay{min-height:92px;font-size:22px;font-weight:700;flex-direction:column;gap:2px}
 .pay small{font-size:13px;font-weight:400;color:var(--muted)}
-.pay.cash{background:var(--green-soft);border-color:#bfe0cb;color:#1d5a37}
-.pay.bit{background:var(--blue-soft);border-color:#c3d5f0;color:#183f78}
-.pay.credit{background:#efe9f7;border-color:#d9cdec;color:#47306e}
-.pay.free{background:#f0eee8;color:#4a463e}
+.pay{background:var(--f);border:1.5px solid var(--s);color:var(--ink)}
 .toggle-on{background:var(--amber-soft)!important;border-color:#f0cf95!important;color:var(--amber)!important}
 .big-num{font-size:54px;font-weight:700;line-height:1;color:var(--brand)}
 .stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
@@ -102,10 +99,6 @@ h2.sec{font-size:18px;margin:22px 0 10px}
 
 a.btn{color:inherit;text-decoration:none}
 :root[data-theme=dark]{--bg:#121412;--card:#1d201d;--ink:#f1efe8;--muted:#a6a398;--line:#33372f;--brand:#8fd1a8;--brand-soft:#21362a;--green-soft:#1d3a28;--blue-soft:#1b2d47;--amber:#f2b851;--amber-soft:#3d2c10;--red:#ff8a80;--red-soft:#3f1d1a;--green:#7fd39e}
-[data-theme=dark] .pay.cash{color:#a8e6bf;border-color:#2c5a3d}
-[data-theme=dark] .pay.bit{color:#aecbf5;border-color:#2c4670}
-[data-theme=dark] .pay.credit{background:#2a2238;color:#d2c2f0;border-color:#463a5e}
-[data-theme=dark] .pay.free{background:#262622;color:#d8d5cc}
 [data-theme=dark] input.t,[data-theme=dark] textarea.t{background:#151715}
 [data-theme=dark] .btn.primary{color:#10231a}
 [data-theme=dark] .toast{background:#f1efe8;color:#121412}
@@ -138,8 +131,8 @@ body.hasnet{padding-top:40px}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .old{border-color:var(--red)!important;background:var(--red-soft)!important}
 .kopt.src{display:flex;align-items:center;gap:12px;text-align:start;padding-inline:14px}
-.ic{display:inline-flex;flex:none;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center}
-.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:inline-flex;flex:none;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;background:var(--f);border:1.5px solid var(--s)}
+.ic svg{width:28px;height:28px}
 .idle{position:fixed;bottom:0;right:0;height:6px;background:var(--brand);z-index:10;opacity:.7}
 .kstart{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;cursor:pointer;min-height:80vh}
 .kstart .big{font-size:46px;font-weight:700;color:var(--brand);line-height:1.15}
@@ -150,6 +143,86 @@ body.hasnet{padding-top:40px}
 .lvbars{display:flex;align-items:flex-end;gap:6px;height:140px;direction:ltr}
 .lvbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted)}
 .lvbars i{display:block;width:100%;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px}
+
+/* ===== עיצוב וקטורי צבעוני ===== */
+.vi{width:1em;height:1em;flex:none;vertical-align:middle;overflow:visible}
+.vi .f{fill:var(--f);stroke:var(--s);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.vi .s{fill:none;stroke:var(--s);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.vi .d{fill:var(--s);stroke:none}
+.vi .w{fill:var(--card);stroke:none}
+.pay .vi{font-size:38px}
+.pay{gap:4px}
+.tile{flex-direction:column;background:var(--f);border:1.5px solid var(--s);min-height:108px;font-weight:700;font-size:20px;gap:2px;color:var(--ink)}
+.tile .vi{font-size:40px}
+.tile small{font-size:13px;font-weight:400;color:var(--muted)}
+.top h1{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.chip .vi{font-size:22px}
+.chip.on .vi{--s:currentColor;--f:transparent}
+[data-theme=dark] .chip.on{color:#10231a}
+.swatch .sw{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.door{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 10px;border-radius:20px;background:var(--f);border:2px solid var(--s);min-height:230px;color:var(--ink);font-size:24px}
+.door svg{width:104px;height:130px}
+.door small{font-size:14px;color:var(--muted)}
+.ringwrap{position:relative;width:132px;height:132px;flex:none}
+.ringwrap .ringsvg{position:absolute;inset:0}
+.ringin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ringin .big-num{font-size:44px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;color:var(--muted);text-align:center}
+.empty svg{width:130px;height:auto}
+.steps{display:flex;align-items:center;margin:0 0 14px}
+.stp .dotc{width:42px;height:42px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px}
+.stp.cur .dotc{background:var(--f);border-color:var(--s);box-shadow:0 0 0 4px var(--f)}
+.stp.done .dotc{background:var(--s);border-color:var(--s)}
+.stp.done .vi .s{stroke:var(--card)}
+.steps .ln{flex:1;height:4px;border-radius:2px;background:var(--line);margin:0 2px}
+.steps .ln.on{background:var(--brand)}
+.kiosk{position:relative;overflow:hidden}
+.kback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.kiosk .kbody{position:relative;z-index:1}
+.kstart svg.scene{width:min(460px,92%);height:auto}
+.steam{animation:steam 3s ease-in-out infinite;transform-origin:center bottom}
+.steam:nth-of-type(2){animation-delay:.6s}.steam:nth-of-type(3){animation-delay:1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+.gcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:200px;background:var(--f);border:2px solid var(--s);font-size:28px;font-weight:700}
+.gcard .vi{font-size:84px}
+.kopt.src{border-inline-start:7px solid var(--s)}
+.kopt.rg{display:flex;align-items:center;gap:12px;min-height:96px;font-size:24px;background:var(--f);border-color:var(--s)}
+.rgrow{display:flex;gap:16px;align-items:center}
+.rgbtns{flex:1;display:grid;gap:12px}
+.rmap{flex:0 0 120px;width:120px;height:auto}
+@media(max-width:520px){.rmap{flex-basis:96px;width:96px}.kopt.rg{font-size:20px}}
+.rz{fill:var(--f);stroke:var(--s);stroke-width:3;stroke-linejoin:round}
+.rmap text{font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.rmap g{cursor:pointer}
+.kopt.ag{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;font-size:26px;background:var(--f);border-color:var(--s)}
+.kopt.ag .vi{font-size:32px}
+.kopt.yv{display:flex;align-items:center;justify-content:flex-start;text-align:start;gap:10px}
+.yb{width:36px;height:36px;border-radius:50%;background:var(--f);border:2px solid var(--s);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.kopt.pk{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;font-size:26px;background:var(--f);border-color:var(--s)}
+.kopt.pk .vi{font-size:40px}
+.okc{width:84px;height:84px}
+.okc circle{fill:none;stroke:var(--green);stroke-width:5;stroke-dasharray:176;stroke-dashoffset:176;animation:draw .6s forwards}
+.okc path{fill:none;stroke:var(--green);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .4s .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ticket{position:relative;display:grid;grid-template-columns:1fr auto;background:var(--card);border:2.5px solid var(--brand);border-radius:20px;max-width:470px;margin:10px auto 14px;text-align:center;overflow:hidden}
+.ticket .main{padding:14px 16px 12px}
+.ticket .tk{font-weight:700;color:var(--brand);letter-spacing:.04em}
+.ticket .codebig{font-size:84px!important;margin:4px 0!important}
+.ticket .stub{border-inline-start:3px dashed var(--brand);padding:14px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:var(--brand-soft);min-width:104px}
+.ticket .stub .vi{font-size:44px}
+.stamp{position:absolute;inset-inline-start:14px;bottom:12px;transform:rotate(-12deg);border:3px solid var(--green);color:var(--green);font-weight:700;font-size:28px;padding:0 14px;border-radius:8px;background:var(--card);animation:stampin .35s both}
+@keyframes stampin{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.donutrow{display:flex;align-items:center;gap:14px}
+.legend{display:grid;gap:6px;font-size:15px}
+.legend .vi{font-size:22px}
+.hico{display:inline-flex;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.metric.pm{border-inline-start:6px solid var(--s)}
+.bar{background:var(--s,var(--brand))}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.okc circle,.okc path{stroke-dashoffset:0}.steam{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.noprint{display:none!important}body{background:#fff}}
 </style>
@@ -233,6 +306,73 @@ function applyTheme(){document.documentElement.dataset.theme=load('tk_theme','li
 function toggleTheme(){save('tk_theme',load('tk_theme','light')==='dark'?'light':'dark');applyTheme();route()}
 applyTheme();
 
+/* ============ עיצוב וקטורי: אייקונים, צבעים, איורים ============ */
+const TOK={cash:['#1f7a45','#d5efde','#7fd39e','#1d3a28'],bit:['#2459a6','#d8e6fa','#8fb8f0','#1b2d47'],credit:['#6a3fa8','#e8ddf8','#c4a6f0','#2a2238'],free:['#a8700a','#fae9c3','#f2b851','#3d2c10'],
+ m:['#1f6f8b','#d2eaf2','#7cc6e0','#16313b'],f:['#b03a6f','#fadbe8','#f09cc0','#3d1b2c'],
+ wa:['#1f7a45','#d5efde','#7fd39e','#1d3a28'],friend:['#a8560a','#fbe3c8','#f0a762','#3d2610'],fb:['#2459a6','#d8e6fa','#8fb8f0','#1b2d47'],ig:['#a3305f','#fbdae8','#f09cc0','#3d1b2c'],tt:['#2b3a4a','#dde4ea','#b4c3d1','#252c33'],rabbi:['#6a3fa8','#e8ddf8','#c4a6f0','#2a2238'],other:['#5f5a50','#e9e6de','#c2beb2','#2a2a26'],
+ north:['#2a7f62','#d3efe4','#7fd3b4','#173628'],center:['#9a6a05','#fae9c3','#f2c25a','#3d2c10'],south:['#b5502a','#fadccf','#f0a07f','#3d1f14'],red:['#b3261e','#fbe5e3','#ff8a80','#3f1d1a']};
+(function(){let l='',d='';for(const k in TOK){const t=TOK[k];l+=`.c-${k}{--s:${t[0]};--f:${t[1]}}`;d+=`[data-theme=dark] .c-${k}{--s:${t[2]};--f:${t[3]}}`}
+  l+='.c-brand{--s:var(--brand);--f:var(--brand-soft)}';const st=document.createElement('style');st.textContent=l+d;document.head.appendChild(st)})();
+const AGEC=['m','north','center','south','f','credit'],YC=['bit','cash','credit','free','north','south','f','m'];
+const IC={
+ cash:'<rect class="f" x="2.5" y="6.5" width="19" height="11" rx="2.5"/><circle class="f" cx="12" cy="12" r="2.8"/><path class="s" d="M6 12h.01M18 12h.01"/>',
+ bit:'<rect class="f" x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path class="d" d="M12.9 6.8l-3.3 5.4h2.5l-1 4.9 3.4-5.7h-2.5z"/>',
+ credit:'<rect class="f" x="2.5" y="5" width="19" height="14" rx="2.5"/><path class="s" d="M2.5 9.5h19M6 15.5h4"/>',
+ free:'<rect class="f" x="3.5" y="10.5" width="17" height="10" rx="2"/><rect class="f" x="2.5" y="7" width="19" height="3.5" rx="1"/><path class="s" d="M12 7v13.5M12 7C9.5 3.5 6.5 4.8 8 6.4c.9.7 4 .6 4 .6zM12 7c2.5-3.5 5.5-2.2 4-.6-.9.7-4 .6-4 .6z"/>',
+ man:'<circle class="f" cx="12" cy="7.5" r="3.8"/><path class="f" d="M4.8 21c0-4.6 3-7.6 7.2-7.6s7.2 3 7.2 7.6z"/>',
+ woman:'<circle class="f" cx="12" cy="7" r="3.8"/><path class="f" d="M12 12.8L5.5 21h13z"/>',
+ people:'<circle class="f" cx="8" cy="8" r="3.2"/><path class="f" d="M2.5 20c0-3.8 2.4-6 5.5-6s5.5 2.2 5.5 6z"/><circle class="f" cx="17" cy="9" r="2.7"/><path class="f" d="M14.5 14.5c.8-.3 1.6-.5 2.5-.5 2.6 0 4.5 1.9 4.5 6h-6.4"/>',
+ compass:'<circle class="f" cx="12" cy="12" r="9"/><path class="d" d="M16 8l-2.2 5.8L8 16l2.2-5.8z"/>',
+ pin:'<path class="f" d="M12 21.5s-6.8-6.2-6.8-11.4a6.8 6.8 0 0113.6 0c0 5.2-6.8 11.4-6.8 11.4z"/><circle class="w" cx="12" cy="10" r="2.5"/>',
+ cake:'<path class="f" d="M4 20.5v-7.5h16v7.5z"/><path class="s" d="M4 17c2.7 1.6 5.3-1.6 8 0s5.3 1.6 8 0M9 13V9.5M15 13V9.5"/><path class="d" d="M9 6c-1.1 1.1-.5 2.2 0 2.6.5-.4 1.1-1.5 0-2.6zM15 6c-1.1 1.1-.5 2.2 0 2.6.5-.4 1.1-1.5 0-2.6z"/>',
+ book:'<path class="f" d="M3 5.5c3.2-1.3 6.3-1 9 1v13c-2.7-2-5.8-2.3-9-1zM21 5.5c-3.2-1.3-6.3-1-9 1v13c2.7-2 5.8-2.3 9-1z"/>',
+ check:'<path class="s" d="M5 12.5l4.5 4.5L19 7"/>',
+ wa_status:'<circle class="s" cx="12" cy="12" r="9" stroke-dasharray="4.5 3.2"/><circle class="f" cx="12" cy="12" r="4.6"/>',
+ wa_group:'<path class="f" d="M3.5 5.5h17v10.5H10l-4.5 4v-4h-2z"/><path class="d" d="M8 10.7h.01M12 10.7h.01M16 10.7h.01" stroke="var(--s)" stroke-width="2.4" stroke-linecap="round"/>',
+ friend:'<circle class="f" cx="8.5" cy="8" r="3.3"/><path class="f" d="M2.5 20c0-3.7 2.6-6 6-6s6 2.3 6 6z"/><circle class="f" cx="17" cy="9" r="2.6"/><path class="s" d="M15.5 14.3c.5-.2 1-.3 1.5-.3 2.3 0 4 1.8 4 5"/>',
+ facebook:'<path class="f" d="M3.5 11h4v9.5h-4z"/><path class="f" d="M7.5 11l3.8-7c1.7 0 2.4 1.1 2.4 2.3V10h5c1.2 0 2.1 1 1.9 2.2l-1.1 6.4c-.2 1.1-1 1.9-2.2 1.9H7.5z"/>',
+ instagram:'<rect class="f" x="3" y="6.5" width="18" height="13.5" rx="3"/><path class="s" d="M8.5 6.5l1.4-2.5h4.2l1.4 2.5"/><circle class="w" cx="12" cy="13.2" r="3.7"/><circle class="s" cx="12" cy="13.2" r="3.7"/>',
+ tiktok:'<circle class="f" cx="7" cy="18" r="3"/><circle class="f" cx="17" cy="16" r="3"/><path class="s" d="M10 18V5.5l10-2.2V16"/>',
+ rabbi:'<path class="f" d="M5 3.5h12.5a1.5 1.5 0 011.5 1.5v14.5H6.5A1.5 1.5 0 015 18z"/><path class="s" d="M5 18a1.5 1.5 0 011.5-1.5H19M9.5 8h6M9.5 11h4"/>',
+ other:'<circle class="d" cx="6" cy="12" r="1.8"/><circle class="d" cx="12" cy="12" r="1.8"/><circle class="d" cx="18" cy="12" r="1.8"/>',
+ clock:'<circle class="f" cx="12" cy="12" r="9"/><path class="s" d="M12 6.5V12l3.7 2.2"/>',
+ map:'<path class="f" d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path class="s" d="M9 4v13.5M15 6.5V20"/>',
+ list:'<rect class="f" x="4" y="3.5" width="16" height="17" rx="2.5"/><path class="s" d="M8 8.5h8M8 12h8M8 15.5h5"/>',
+ tablet:'<rect class="f" x="3.5" y="4" width="17" height="16" rx="2.5"/><circle class="d" cx="12" cy="17" r=".9"/><path class="s" d="M8 8.5h8M8 11.5h5"/>',
+ chart:'<rect class="f" x="4" y="12" width="4" height="8" rx="1"/><rect class="f" x="10" y="6" width="4" height="14" rx="1"/><rect class="f" x="16" y="9" width="4" height="11" rx="1"/>',
+ lock:'<rect class="f" x="5" y="10.5" width="14" height="10" rx="2.5"/><path class="s" d="M8 10.5V8a4 4 0 018 0v2.5"/><circle class="d" cx="12" cy="15.5" r="1.4"/>',
+ gear:'<circle class="f" cx="12" cy="12" r="6.5"/><circle class="w" cx="12" cy="12" r="2.4"/><path class="s" d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+ tray:'<path class="f" d="M3 13l3-8h12l3 8v6a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path class="s" d="M3 13h5l1.5 2.5h5L16 13h5"/>'};
+const ico=(n,c,sz)=>`<svg class="vi${c?' c-'+c:''}" viewBox="0 0 24 24" aria-hidden="true"${sz?` style="font-size:${sz}px"`:''}>${IC[n]||''}</svg>`;
+const SRCM={wa_status:['wa_status','wa'],wa_group:['wa_group','wa'],friend:['friend','friend'],facebook:['facebook','fb'],instagram:['instagram','ig'],tiktok:['tiktok','tt'],rabbi:['rabbi','rabbi'],other:['other','other']};
+const hashN=t=>[...String(t)].reduce((a,c)=>a+c.charCodeAt(0),0);
+const ybadge=y=>{const c=YC[hashN(y)%YC.length];const n=String(y).replace(/^(ישיבת|ישיבה|מכינת)\s+/,'').trim();return `<span class="yb c-${c}" aria-hidden="true">${esc(n.charAt(0)||'י')}</span>`};
+const ageIco=i=>`<svg class="vi c-${AGEC[i]}" viewBox="0 0 24 24" aria-hidden="true">${[0,1,2,3,4,5].map(j=>`<rect x="${2.5+j*3.4}" y="${20-(4+j*2.7)}" width="2.6" height="${4+j*2.7}" rx="1.1" class="${j<=i?'d':'s'}" ${j<=i?'':'opacity=".3"'}/>`).join('')}</svg>`;
+const payTint=p=>'c-'+p;
+const secH=(ic,c,t)=>`<h2 class="sec"><span class="hico">${ico(ic,c)}</span>${t}</h2>`;
+const POTG=`<g><path d="M158 128c0-24 10-33 37-33s37 9 37 33z" fill="#c76b3a" stroke="#8f4520" stroke-width="2.5"/><ellipse cx="195" cy="95" rx="28" ry="5.5" fill="#8f4520"/><circle cx="195" cy="88" r="4.5" fill="#6b3416"/><rect x="146" y="106" width="13" height="5" rx="2.5" fill="#8f4520"/><rect x="231" y="106" width="13" height="5" rx="2.5" fill="#8f4520"/><path d="M170 112h50" stroke="#e6a070" stroke-width="3" stroke-linecap="round" opacity=".7"/></g><g stroke="#b9a98f" stroke-width="3" fill="none" stroke-linecap="round"><path class="steam" d="M182 80c-5-7 5-11 0-18"/><path class="steam" d="M195 78c-5-7 5-11 0-18"/><path class="steam" d="M208 80c-5-7 5-11 0-18"/></g>`;
+const SCENE_START=`<svg class="scene" viewBox="0 0 390 190" aria-hidden="true"><defs><radialGradient id="glw" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><ellipse cx="195" cy="92" rx="190" ry="92" fill="url(#glw)"/>
+<g stroke="#b89d6a" stroke-width="2"><rect x="34" y="40" width="16" height="112" rx="3" fill="#ead9b4"/><rect x="340" y="40" width="16" height="112" rx="3" fill="#ead9b4"/><rect x="28" y="34" width="28" height="8" rx="2" fill="#d9c394"/><rect x="334" y="34" width="28" height="8" rx="2" fill="#d9c394"/><rect x="26" y="150" width="32" height="8" rx="2" fill="#d9c394"/><rect x="332" y="150" width="32" height="8" rx="2" fill="#d9c394"/></g>
+<path d="M42 38Q195-18 348 38" fill="none" stroke="#b89d6a" stroke-width="2.5"/><g fill="#ffcf5a" stroke="#c9921a" stroke-width="1.5"><circle cx="82" cy="30" r="5"/><circle cx="130" cy="17" r="5"/><circle cx="195" cy="12" r="5"/><circle cx="260" cy="17" r="5"/><circle cx="308" cy="30" r="5"/></g>
+<rect x="64" y="104" width="44" height="48" rx="3" fill="#a8703a" stroke="#7c4f24" stroke-width="2"/><path d="M60 104h52l-5-9H65z" fill="#c78c52" stroke="#7c4f24" stroke-width="2"/><rect x="74" y="92" width="24" height="5" rx="1.5" fill="#fff6dc" stroke="#b89d6a"/>
+<rect x="122" y="128" width="146" height="9" rx="3" fill="#a8703a" stroke="#7c4f24" stroke-width="2"/><path d="M134 137v20M256 137v20" stroke="#7c4f24" stroke-width="4" stroke-linecap="round"/>${POTG}
+<g fill="#ead9b4" stroke="#b89d6a" stroke-width="1.6"><circle cx="300" cy="102" r="7"/><path d="M288 128c0-14 5-19 12-19s12 5 12 19z"/><circle cx="326" cy="108" r="6.5"/><path d="M315 132c0-12 4-17 11-17s11 5 11 17z"/></g></svg>`;
+const SCENE_POT=`<svg class="scene" viewBox="0 0 390 190" aria-hidden="true" style="width:min(300px,80%);height:auto;display:block;margin:6px auto"><defs><radialGradient id="glw2" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><ellipse cx="195" cy="96" rx="170" ry="84" fill="url(#glw2)"/><rect x="122" y="128" width="146" height="9" rx="3" fill="#a8703a" stroke="#7c4f24" stroke-width="2"/><path d="M134 137v26M256 137v26" stroke="#7c4f24" stroke-width="4" stroke-linecap="round"/>${POTG}</svg>`;
+const SCENE_CLOSED=`<svg viewBox="0 0 200 140" aria-hidden="true"><circle cx="150" cy="38" r="20" fill="#f6d77a"/><circle cx="159" cy="32" r="18" fill="var(--card)"/><g fill="#f6d77a"><circle cx="120" cy="20" r="2.2"/><circle cx="178" cy="78" r="2"/><circle cx="104" cy="52" r="1.8"/></g><path d="M50 128V62a34 34 0 0168 0v66z" fill="#8a5a2b" stroke="#5c3a18" stroke-width="3"/><path d="M62 128V64a22 22 0 0144 0v64z" fill="#a8703a"/><circle cx="100" cy="98" r="3.5" fill="#f6d77a"/><rect x="40" y="126" width="88" height="6" rx="3" fill="#5c3a18"/><path d="M142 120h40" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/></svg>`;
+const SCENE_TRAY=`<svg viewBox="0 0 120 80" aria-hidden="true" class="c-other"><path d="M10 44l12-30h76l12 30v24a4 4 0 01-4 4H14a4 4 0 01-4-4z" fill="var(--f)" stroke="var(--s)" stroke-width="3" stroke-linejoin="round"/><path d="M10 44h30l6 10h28l6-10h30" fill="none" stroke="var(--s)" stroke-width="3" stroke-linejoin="round"/><path d="M52 8l8-4 8 4" fill="none" stroke="var(--s)" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`;
+const KBACK=`<svg class="kback" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="none" stroke="var(--brand)" stroke-width="3" opacity=".13"><path d="M-10 330V170a95 95 0 01190 0v160M220 330V170a95 95 0 01190 0v160"/><path d="M30 330V190a55 55 0 01110 0v140M260 330V190a55 55 0 01110 0v140"/></g><path d="M0 14Q100 56 200 14T400 14" fill="none" stroke="var(--brand)" stroke-width="2" opacity=".25"/><g fill="#ffcf5a" opacity=".85"><circle cx="40" cy="36" r="5"/><circle cx="120" cy="46" r="5"/><circle cx="200" cy="28" r="5"/><circle cx="280" cy="46" r="5"/><circle cx="360" cy="36" r="5"/></g><g fill="#ffcf5a" opacity=".18"><circle cx="40" cy="36" r="16"/><circle cx="120" cy="46" r="16"/><circle cx="200" cy="28" r="16"/><circle cx="280" cy="46" r="16"/><circle cx="360" cy="36" r="16"/></g></svg>`;
+const doorSvg=g=>`<svg viewBox="0 0 104 130" aria-hidden="true"><path d="M10 124V48a42 42 0 0184 0v76z" fill="var(--card)" stroke="var(--s)" stroke-width="4"/><path d="M20 124V50a32 32 0 0164 0v74z" fill="var(--s)" opacity=".22"/><path d="M52 18v106" stroke="var(--s)" stroke-width="2.5" opacity=".5"/><circle cx="43" cy="90" r="3.2" fill="var(--s)"/><circle cx="61" cy="90" r="3.2" fill="var(--s)"/>${g==='m'?'<circle cx="52" cy="46" r="9" fill="var(--s)"/><path d="M36 76c0-12 6-19 16-19s16 7 16 19z" fill="var(--s)"/>':'<circle cx="52" cy="46" r="9" fill="var(--s)"/><path d="M52 56L35 78h34z" fill="var(--s)"/>'}</svg>`;
+const ringSvg=(p,sz,sw)=>{const r=(sz-sw)/2,c=2*Math.PI*r,h=sz/2;return `<svg class="ringsvg" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--brand)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,Math.max(0,p)))}" transform="rotate(-90 ${h} ${h})" style="transition:stroke-dashoffset .5s"/></svg>`};
+const donutSvg=(m,f)=>{const sz=140,sw=22,r=(sz-sw)/2,c=2*Math.PI*r,t=(m+f)||1,lm=c*m/t,lf=c*f/t;return `<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="גברים ${m}, נשים ${f}"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/><circle class="c-m" cx="70" cy="70" r="${r}" fill="none" stroke="var(--s)" stroke-width="${sw}" stroke-dasharray="${lm} ${c-lm}" transform="rotate(-90 70 70)"/><circle class="c-f" cx="70" cy="70" r="${r}" fill="none" stroke="var(--s)" stroke-width="${sw}" stroke-dasharray="${lf} ${c-lf}" stroke-dashoffset="${-lm}" transform="rotate(-90 70 70)"/><text x="70" y="77" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${m+f}</text></svg>`};
+const gaugeSvg=(p,label)=>`<svg width="170" height="100" viewBox="0 0 140 84" role="img" aria-label="${label}"><path d="M12 72A58 58 0 0 1 128 72" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path d="M12 72A58 58 0 0 1 128 72" pathLength="100" fill="none" stroke="${p>=1?'var(--green)':'var(--amber)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.min(1,p)*100} 100"/><text x="70" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${Math.round(p*100)}%</text></svg>`;
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const w=document.createElement('div');w.className='confetti';w.setAttribute('aria-hidden','true');const cs=['#1f7a45','#2459a6','#6a3fa8','#c9921a','#b03a6f','#2a7f62'];let h='';for(let i=0;i<32;i++)h+=`<i style="left:${Math.random()*100}%;background:${cs[i%6]};animation-delay:${(Math.random()*.4).toFixed(2)}s;animation-duration:${(1.4+Math.random()).toFixed(2)}s"></i>`;w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),2900)}
+const ACCENTS=[['ירוק','#2f4b3c','#e3ece6','#8fd1a8','#21362a'],['כחול','#234a7a','#e1ebf7','#8fb8f0','#1b2d47'],['בורדו','#7a2a3f','#f6e1e6','#f09cb0','#3d1b24'],['זהב','#7a5200','#faeccb','#f2c25a','#3d2c10'],['סגול','#4b3a7a','#e9e3f7','#c4a6f0','#2a2238'],['טורקיז','#1f6060','#d9efee','#7fd3d0','#16302f']];
+function applyAccent(i){const a=ACCENTS[i]||ACCENTS[0];let el=$('#accent');if(!el){el=document.createElement('style');el.id='accent';document.head.appendChild(el)}el.textContent=`:root{--brand:${a[1]};--brand-soft:${a[2]}}:root[data-theme=dark]{--brand:${a[3]};--brand-soft:${a[4]}}`}
+function regionBlock(){
+  const btn=REGIONS.map(r=>`<button class="kopt rg c-${r[0]}" data-k="region" data-v="${r[0]}">${ico('pin',r[0],36)}<span>באתי מה${r[1]}</span></button>`).join('');
+  const map=`<svg class="rmap" viewBox="54 0 100 300" role="group" aria-label="מפת אזורים"><g class="c-north" data-k="region" data-v="north" role="button" aria-label="צפון"><path class="rz" d="M76 12L136 8L150 40L142 98L68 98L72 52Z"/><text x="105" y="62">צפון</text></g><g class="c-center" data-k="region" data-v="center" role="button" aria-label="מרכז"><path class="rz" d="M68 102L142 102L134 186L60 186L64 140Z"/><text x="100" y="148">מרכז</text></g><g class="c-south" data-k="region" data-v="south" role="button" aria-label="דרום"><path class="rz" d="M60 190L134 190L98 296Z"/><text x="96" y="228">דרום</text></g></svg>`;
+  return `<div class="rgrow"><div class="rgbtns">${btn}</div>${map}</div>`}
+
 function ask(msg,input){return new Promise(res=>{const ov=document.createElement('div');ov.className='overlay';
   ov.innerHTML=`<div class="sheet"><h2>${esc(msg)}</h2>${input?'<input class="t" id="ask_in" type="password" inputmode="numeric">':''}<div class="grid g2" style="margin-top:14px"><button class="btn ghost" data-r="0">ביטול</button><button class="btn primary" data-r="1">אישור</button></div></div>`;
   document.body.appendChild(ov);const i=ov.querySelector('#ask_in');if(i)i.focus();
@@ -313,7 +453,7 @@ window.addEventListener('online',sync);
 /* ============ ניתוב ============ */
 let screen='home',liveFn=null;
 function route(){
-  const h=(location.hash||'#home').slice(1);screen=h;liveFn=null;
+  const h=(location.hash||'#home').slice(1);screen=h;liveFn=null;applyAccent(S.event&&S.event.accent||0);
   const map={home:Home,cashier:Cashier,kiosk:()=>Kiosk(false),join:()=>Kiosk(true),open:OpenEvent,live:Live,close:Close,report:Report,settings:Settings};
   (map[h]||Home)();
 }
@@ -330,7 +470,7 @@ function netBar(){
 }
 function refresh(){const s=$('#syncpill');if(s)s.innerHTML=syncPill();netBar();if(liveFn)liveFn()}
 function syncPill(){const q=S.queue.length;return `<span class="dot ${S.online?'':'off'}"></span>${S.online?(q?'מסנכרן…':'מחובר'):'לא מקוון – נשמר במכשיר'+(q?` (${q})`:'')}`}
-function header(title,back=true){const dark=load('tk_theme','light')==='dark';return `<div class="top noprint"><div class="row">${back?'<a class="btn sm ghost" href="#home">→ ראשי</a>':''}<h1>${title}</h1></div><div class="row"><button class="btn sm ghost" onclick="toggleTheme()">${dark?'מצב בהיר':'מצב כהה'}</button><span class="pill" id="syncpill">${syncPill()}</span></div></div>`}
+function header(title,back=true){const dark=load('tk_theme','light')==='dark';return `<div class="top noprint"><div class="row">${back?'<a class="btn sm ghost" href="#home">→ ראשי</a>':''}<h1>${ico('book','brand',28)}<span>${title}</span></h1></div><div class="row"><button class="btn sm ghost" onclick="toggleTheme()">${dark?'מצב בהיר':'מצב כהה'}</button><span class="pill" id="syncpill">${syncPill()}</span></div></div>`}
 
 async function needPin(){
   if(!(S.settings.managerPin||S.settings.hasPin))return true;
@@ -350,13 +490,13 @@ function Home(){
     :`<div class="row"><div><div style="font-size:20px;font-weight:700">אין ערב פתוח</div><div class="sub">כדי להתחיל לקבל כניסות, פותחים ערב.</div></div><span class="sp"></span><a class="btn primary" href="#open">פתיחת ערב</a></div>`}
   </div>
   <div class="grid g2">
-    <a class="btn pay cash" href="#cashier" style="text-decoration:none">קופה<small>לקופאים בכניסה</small></a>
-    <a class="btn pay bit" href="#kiosk" style="text-decoration:none">עמדת רישום<small>לאייפד שעל הקיר</small></a>
-    ${ev?'<a class="btn" href="#live" style="min-height:64px;grid-column:1/-1;font-size:19px">לוח חי למנהל</a>':''}
-  <a class="btn" href="#close" style="text-decoration:none;min-height:64px">סגירת ערב</a>
-    <a class="btn" href="#report" style="text-decoration:none;min-height:64px">דוחות</a>
+    <a class="btn tile c-cash" href="#cashier">${ico('cash')}קופה<small>לקופאים בכניסה</small></a>
+    <a class="btn tile c-bit" href="#kiosk">${ico('tablet')}עמדת רישום<small>לאייפד שעל הקיר</small></a>
+    ${ev?'<a class="btn tile c-credit" href="#live" style="grid-column:1/-1;min-height:84px">'+ico('chart')+'לוח חי למנהל</a>':''}
+    <a class="btn tile c-free" href="#close">${ico('lock')}סגירת ערב</a>
+    <a class="btn tile c-north" href="#report">${ico('list')}דוחות</a>
   </div>
-  <div class="row" style="margin-top:14px"><a class="btn sm ghost" href="#settings">הגדרות</a><span class="sp"></span><span class="sub">מכשיר ${DEV.id}${(IS_GAS||SERVER)?'':' · מצב הדגמה מקומי'}</span></div>
+  <div class="row" style="margin-top:14px"><a class="btn sm ghost" href="#settings">${ico('gear','other',20)} הגדרות</a><span class="sp"></span><span class="sub">מכשיר ${DEV.id}${(IS_GAS||SERVER)?'':' · מצב הדגמה מקומי'}</span></div>
   ${ev?`<div class="card" style="margin-top:14px"><div class="row"><div><b>רישום מהטלפון</b><div class="sub">לשלט בכניסה: סורקים, נרשמים בטלפון, מקבלים מספר ואומרים אותו בקופה.</div></div><span class="sp"></span><div class="qr" id="qr"></div></div><div class="sub" style="margin-top:8px;direction:ltr;text-align:left;word-break:break-all">${esc(APP_URL)}#join</div></div>`:''}
   </div>`;
   if(ev)drawQR('qr',APP_URL+'#join',120);
@@ -379,16 +519,18 @@ async function OpenEvent(){
       <div><label class="f">רב שיעור שני</label><input class="t" id="o_r2" placeholder="שם הרב"></div>
       <div><label class="f">שעה</label><input class="t" id="o_t2" type="time" value="${st.t2}"></div>
     </div>
+    <label class="f">צבע הערב (בחרו את הצבע של הפלייר)</label><div class="chips" id="o_acc">${ACCENTS.map((a,i)=>`<button type="button" class="chip swatch ${i===0?'on':''}" data-a="${i}"><span class="sw" style="background:${a[1]}"></span>${a[0]}</button>`).join('')}</div>
     <button class="btn primary" id="o_go" style="width:100%;margin-top:18px">פתיחת הקופה</button>
   </div></div>`;
+  let acc=0;$('#o_acc').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;acc=Number(b.dataset.a);document.querySelectorAll('#o_acc .chip').forEach(c=>c.classList.toggle('on',c===b));applyAccent(acc)};
   $('#o_go').onclick=async()=>{
-    const ev={id:uid(),date:$('#o_date').value,price:Number($('#o_price').value)||0,rabbi1:$('#o_r1').value.trim(),rabbi2:$('#o_r2').value.trim(),t1:$('#o_t1').value,t2:$('#o_t2').value,status:'open',openedTs:Date.now(),costs:Object.assign({},st.costs),close:{}};
+    const ev={id:uid(),date:$('#o_date').value,price:Number($('#o_price').value)||0,rabbi1:$('#o_r1').value.trim(),rabbi2:$('#o_r2').value.trim(),t1:$('#o_t1').value,t2:$('#o_t2').value,status:'open',openedTs:Date.now(),costs:Object.assign({},st.costs),close:{},accent:acc};
     try{S.event=await api('openEvent',S.pin,ev);S.entries=[];toast('הערב נפתח');location.hash='home'}catch(e){alert(e.message)}
   };
 }
 
 /* ============ קופה ============ */
-function noEvent(title){$('#app').innerHTML=`<div class="wrap">${header(title)}<div class="card"><b>אין ערב פתוח.</b><div class="sub">המסך יתעדכן לבד ברגע שמנהל יפתח ערב.</div><a class="btn primary" style="margin-top:12px" href="#open">פתיחת ערב</a></div></div>`;liveFn=()=>{if(S.event)route()}}
+function noEvent(title){$('#app').innerHTML=`<div class="wrap">${header(title)}<div class="card"><div class="empty">${SCENE_CLOSED}</div><b>אין ערב פתוח.</b><div class="sub">המסך יתעדכן לבד ברגע שמנהל יפתח ערב.</div><a class="btn primary" style="margin-top:12px" href="#open">פתיחת ערב</a></div></div>`;liveFn=()=>{if(S.event)route()}}
 
 function Cashier(){
   if(!S.event)return noEvent('קופה');
@@ -401,7 +543,7 @@ function Cashier(){
   <div class="scroll">
   <div class="card" style="margin-bottom:12px">
     <div class="row"><div><div class="sub">עמדת ${side==='m'?'גברים':'נשים'} · כניסה ${nis(S.event.price)} <button class="btn sm ghost" id="c_side" style="display:inline-flex;min-height:28px;padding:0 6px">החלפת עמדה</button></div>
-      <div class="stats" id="c_stats"></div></div><span class="sp"></span><div style="text-align:center"><div class="big-num" id="c_total">0</div><div class="sub">נכנסו הערב</div></div></div>
+      <div class="stats" id="c_stats"></div></div><span class="sp"></span><div class="ringwrap" id="c_ring" role="img" aria-label="מספר הנכנסים הערב"><span id="c_ringsvg"></span><div class="ringin"><div class="big-num" id="c_total">0</div><div class="sub">נכנסו</div></div></div></div>
   </div>
   <div class="row" style="margin:4px 0 10px"><h2 class="sec" style="margin:0">בקשות תשלום פתוחות <span class="tag amber" id="c_pcount"></span></h2><span class="sp"></span><button class="btn sm primary" id="c_keypad">הקלדת מספר</button></div>
   <div class="card" id="c_pending"></div>
@@ -409,10 +551,10 @@ function Cashier(){
   <div class="paybar">
     <div class="osbanner hide" id="c_osb">${otherBanner}</div>
     <div class="grid g4">
-      <button class="btn pay cash" data-pay="cash">מזומן<small>${nis(S.event.price)}</small></button>
-      <button class="btn pay bit" data-pay="bit">ביט<small>${nis(S.event.price)}</small></button>
-      <button class="btn pay credit" data-pay="credit">אשראי<small>${nis(S.event.price)}</small></button>
-      <button class="btn pay free" data-pay="free">חינם<small>₪0</small></button>
+      <button class="btn pay c-cash" data-pay="cash">${ico('cash')}מזומן<small>${nis(S.event.price)}</small></button>
+      <button class="btn pay c-bit" data-pay="bit">${ico('bit')}ביט<small>${nis(S.event.price)}</small></button>
+      <button class="btn pay c-credit" data-pay="credit">${ico('credit')}אשראי<small>${nis(S.event.price)}</small></button>
+      <button class="btn pay c-free" data-pay="free">${ico('free')}חינם<small>₪0</small></button>
     </div>
     <div class="grid g3" style="margin-top:8px">
       <button class="btn sm" id="c_other">${otherLbl}</button>
@@ -434,11 +576,12 @@ function Cashier(){
   liveFn=()=>{
     const L=live();const sum=f=>L.filter(f).reduce((a,e)=>a+e.count,0);
     $('#c_total').textContent=sum(()=>true);
-    $('#c_stats').innerHTML=`<span>גברים <b>${sum(e=>e.gender==='m')}</b></span><span>נשים <b>${sum(e=>e.gender==='f')}</b></span><span>חדשים <b>${sum(e=>e.kind==='new')}</b></span><span>בעמדה שלי <b>${sum(e=>e.device===DEV.id)}</b></span>`;
+    const tot=sum(()=>true),avg=load('tk_avg',0);$('#c_ringsvg').innerHTML=ringSvg(avg?tot/avg:0,132,11);
+    $('#c_stats').innerHTML=`<span>${ico('man','m',20)} גברים <b>${sum(e=>e.gender==='m')}</b></span><span>${ico('woman','f',20)} נשים <b>${sum(e=>e.gender==='f')}</b></span><span>${ico('people','free',20)} חדשים <b>${sum(e=>e.kind==='new')}</b></span><span>בעמדה שלי <b>${sum(e=>e.device===DEV.id)}</b></span>${avg?`<span>ממוצע ערבים קודמים <b>${avg}</b></span>`:''}`;
     const P=L.filter(e=>e.payMethod==='pending').sort((a,b)=>b.ts-a.ts);
     $('#c_pcount').textContent=P.length||'';
     $('#c_pending').innerHTML=P.length?`<div class="grid g4">${P.map(e=>{const mins=Math.floor((Date.now()-e.ts)/6e4);const old=mins>=10;
-      return `<button class="btn ${old?'old':''}" data-paid="${esc(e.id)}" style="flex-direction:column;min-height:84px;gap:0"><span class="code" style="font-size:30px">${esc(e.code)}</span><span class="sub">${e.gender==='m'?'בחור':'בחורה'} · ${PAY[e.payIntent]||''}</span>${old?`<span class="tag red" style="margin-top:4px">ממתין ${mins} דק׳</span>`:''}</button>`}).join('')}</div>`:'<div class="sub">אין כרגע בקשות פתוחות.</div>';
+      return `<button class="btn ${old?'old':''}" data-paid="${esc(e.id)}" style="flex-direction:column;min-height:84px;gap:0"><span class="code" style="font-size:30px">${esc(e.code)}</span><span class="sub">${ico(e.gender==='m'?'man':'woman',e.gender,16)} ${e.gender==='m'?'בחור':'בחורה'} · ${e.payIntent?ico(e.payIntent,e.payIntent,16):''} ${PAY[e.payIntent]||''}</span>${old?`<span class="tag red" style="margin-top:4px">ממתין ${mins} דק׳</span>`:''}</button>`}).join('')}</div>`:`<div class="empty">${SCENE_TRAY}<div>אין כרגע בקשות פתוחות</div></div>`;
     document.querySelectorAll('[data-paid]').forEach(b=>b.onclick=()=>paySheet(b.dataset.paid));
   };
   liveFn();
@@ -479,7 +622,7 @@ function keypadSheet(){
 }
 function pickSide(){
   $('#app').innerHTML=`<div class="wrap">${header('קופה')}<div class="card"><h2 style="margin-top:0">באיזו עמדה המכשיר הזה?</h2><div class="sub">נבחר פעם אחת, והפילוח לגברים ונשים נעשה לבד.</div>
-  <div class="grid g2" style="margin-top:14px"><button class="btn pay bit" data-s="m">עמדת גברים</button><button class="btn pay credit" data-s="f">עמדת נשים</button></div></div></div>`;
+  <div class="grid g2" style="margin-top:14px"><button class="door c-m" data-s="m">${doorSvg('m')}<b>עזרת גברים</b><small>עמדת גברים</small></button><button class="door c-f" data-s="f">${doorSvg('f')}<b>עזרת נשים</b><small>עמדת נשים</small></button></div></div></div>`;
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{DEV.side=b.dataset.s;save('tk_device',DEV);Cashier()});
 }
 function makeEntry(o){
@@ -498,8 +641,8 @@ function groupSheet(initPay){
   const draw=()=>{const amt=custom!=null?custom:(pay==='free'?0:n*price);
     ov.innerHTML=`<div class="sheet"><h2>תשלום קבוצתי</h2>
     <div class="row"><button class="btn" data-a="minus" style="width:56px">−</button><div style="font-size:34px;font-weight:700;min-width:60px;text-align:center">${n}</div><button class="btn" data-a="plus" style="width:56px">+</button><span class="sub">אנשים</span></div>
-    <label class="f">מאיזה צד</label><div class="chips"><button class="chip ${g==='m'?'on':''}" data-g="m">גברים</button><button class="chip ${g==='f'?'on':''}" data-g="f">נשים</button></div>
-    <label class="f">איך שילמו</label><div class="chips">${['cash','bit','credit','free'].map(p=>`<button class="chip ${pay===p?'on':''}" data-p="${p}">${PAY[p]}</button>`).join('')}</div>
+    <label class="f">מאיזה צד</label><div class="chips"><button class="chip ${g==='m'?'on':''}" data-g="m">${ico('man','m')}גברים</button><button class="chip ${g==='f'?'on':''}" data-g="f">${ico('woman','f')}נשים</button></div>
+    <label class="f">איך שילמו</label><div class="chips">${['cash','bit','credit','free'].map(p=>`<button class="chip ${pay===p?'on':''}" data-p="${p}">${ico(p,p)}${PAY[p]}</button>`).join('')}</div>
     <label class="f">סכום (אפשר לתקן אם יש הנחה)</label><input class="t" id="g_amt" type="number" inputmode="numeric" value="${amt}">
     <div class="grid g2" style="margin-top:14px"><button class="btn ghost" data-a="cancel">ביטול</button><button class="btn primary" data-a="ok">רישום הקבוצה</button></div></div>`;
     ov.querySelector('#g_amt').oninput=e=>{custom=Number(e.target.value)};
@@ -522,7 +665,7 @@ function paySheet(id){
   ov.innerHTML=`<div class="sheet"><div class="row"><div><div class="sub">בקשת תשלום</div><div class="code" style="font-size:44px">${esc(e.code)}</div></div><span class="sp"></span>
   <div style="text-align:left"><div>${e.gender==='m'?'בחור':'בחורה'} · ${iso(esc(e.age||''))}</div><div class="sub">ביקש לשלם ב${PAY[e.payIntent]||'—'} · ${hm(e.ts)}</div></div></div>
   <div style="font-size:22px;font-weight:700;margin:14px 0 10px">לתשלום: ${nis(S.event.price)}</div>
-  <div class="grid g2">${['cash','bit','credit','free'].map(p=>`<button class="btn pay ${p}" data-p="${p}" style="${p===e.payIntent?'outline:3px solid var(--brand)':''}">${PAY[p]}<small>${p==='free'?'₪0':'שולם'}</small></button>`).join('')}</div>
+  <div class="grid g2">${['cash','bit','credit','free'].map(p=>`<button class="btn pay c-${p}" data-p="${p}" style="${p===e.payIntent?'outline:3px solid var(--brand)':''}">${ico(p)}${PAY[p]}<small>${p==='free'?'₪0':'שולם'}</small></button>`).join('')}</div>
   <div class="grid g2" style="margin-top:12px"><button class="btn danger" data-v>ביטול הבקשה (לא נכנס)</button><button class="btn ghost" data-x>סגירה</button></div></div>`;
   document.body.appendChild(ov);
   ov.onclick=ev=>{
@@ -535,15 +678,7 @@ function paySheet(id){
 }
 
 /* ============ עמדת רישום (אייפד) ============ */
-const SRC_IC={wa_status:['#e3f4e8','#1f7a45','<circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="3"/>'],
-  wa_group:['#e3f4e8','#1f7a45','<path d="M4 5h16v10H9l-5 4z"/>'],
-  friend:['#fdf0dc','#9a5b08','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M14.5 19c.2-2 1.6-3.5 3.5-3.5s3 1.5 3 3.5"/>'],
-  facebook:['#e4edf9','#2459a6','<path d="M7 11v8H4v-8zM7 11l4-7c1.5 0 2 1 2 2v4h5c1 0 2 1 1.7 2l-1.4 6c-.2.8-.9 1-1.6 1H7"/>'],
-  instagram:['#fbe7ef','#a3305f','<rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/>'],
-  tiktok:['#ececec','#222','<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'],
-  rabbi:['#efe9f7','#47306e','<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>'],
-  other:['#f0eee8','#4a463e','<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>']};
-function srcIcon(k){const c=SRC_IC[k]||SRC_IC.other;return `<span class="ic" style="background:${c[0]};color:${c[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${c[2]}</svg></span>`}
+function srcIcon(k){const c=SRCM[k]||SRCM.other;return `<span class="ic c-${c[1]}">${ico(c[0])}</span>`}
 const ynorm=s=>String(s||'').replace(/ישיבת|ישיבה|ההסדר|הסדר/g,'').replace(/["'״׳()\-–.]/g,' ').replace(/יי/g,'י').replace(/וו/g,'ו').replace(/\s+/g,' ').trim();
 function ymatch(name,q){const t=ynorm(q).split(' ').filter(Boolean);const n=ynorm(name);return t.every(x=>n.includes(x))}
 function showIdle(sec){let b=$('#idlebar');if(!b){b=document.createElement('div');b.id='idlebar';b.className='idle';document.body.appendChild(b)}
@@ -558,34 +693,35 @@ function Kiosk(phone){
   const mine=load('tk_mycode',null);
   if(PHONE&&mine&&mine.eventId===S.event.id&&mine.code){K={done:true,code:mine.code,data:{gender:mine.gender,payIntent:mine.payIntent}}}
   drawKiosk();
-  liveFn=()=>{if(PHONE&&K.done){const e=S.myStatus||merged().find(x=>x.code===K.code&&x.eventId===S.event.id);const st=$('#k_status');if(st&&e&&e.payMethod&&e.payMethod!=='pending'&&!e.voided)st.innerHTML='<span class="tag green" style="font-size:18px;padding:6px 14px">התשלום נקלט. ערב טוב!</span>'}};
+  liveFn=()=>{if(PHONE&&K.done){const e=S.myStatus||merged().find(x=>x.code===K.code&&x.eventId===S.event.id);const st=$('#k_status');const sp=$('#k_stamp');if(sp&&e&&e.payMethod&&e.payMethod!=='pending'&&!e.voided)sp.classList.remove('hide');if(st&&e&&e.payMethod&&e.payMethod!=='pending'&&!e.voided)st.innerHTML='<span class="tag green" style="font-size:18px;padding:6px 14px">התשלום נקלט. ערב טוב!</span>'}};
 }
-function phoneWait(){$('#app').innerHTML=`<div class="kiosk"><div class="kbody"><h1>טועמיה</h1><p class="lead">הרישום ייפתח כשהערב יתחיל.</p></div></div>`;liveFn=()=>{if(S.event)route()}}
+function phoneWait(){$('#app').innerHTML=`<div class="kiosk">${KBACK}<div class="kbody">${SCENE_POT}<h1>טועמיה</h1><p class="lead">הרישום ייפתח כשהערב יתחיל.</p></div></div>`;liveFn=()=>{if(S.event)route()}}
 function kSteps(){const s=['gender','source','region','age'];if(K.data.gender==='m')s.push('yeshiva');s.push('pay');return s}
 function kReset(){clearTimeout(kIdle);hideIdle();if(PHONE)save('tk_mycode',null);K={step:0,data:{}};drawKiosk()}
 function kArm(sec){clearTimeout(kIdle);if(PHONE){hideIdle();return}showIdle(sec);kIdle=setTimeout(kReset,sec*1000)}
 function drawKiosk(){
   const steps=kSteps(),cur=K.done?'done':steps[K.step];const d=K.data;
   const m=d.gender!=='f';
-  const prog=K.step>0&&cur!=='done'?`<div class="kprog">${steps.map((_,i)=>`<i class="${i<=K.step?'on':''}"></i>`).join('')}</div>`:'';
+  const SI={gender:['people','m'],source:['compass','wa'],region:['pin','north'],age:['cake','free'],yeshiva:['book','credit'],pay:['cash','cash']};
+  const prog=K.step>0&&cur!=='done'?`<div class="steps" role="img" aria-label="שלב ${K.step+1} מתוך ${steps.length}">${steps.map((s,i)=>`${i?`<i class="ln ${i<=K.step?'on':''}"></i>`:''}<span class="stp ${i<K.step?'done':i===K.step?'cur':''} c-${SI[s][1]}"><span class="dotc">${i<K.step?ico('check'):ico(SI[s][0])}</span></span>`).join('')}</div>`:'';
   let body='';
   if(!PHONE&&!K.done&&!K.started&&K.step===0){
     clearTimeout(kIdle);hideIdle();
-    $('#app').innerHTML=`<div class="kiosk"><div class="kbody"><div class="kstart" data-k="start"><div class="sub" style="font-size:20px">פעם ראשונה בטועמיה?</div><div class="big">ברוכים הבאים!</div><div class="tap">לחצו כאן להירשם</div><div class="sub" style="font-size:18px">פחות מחצי דקה · בלי שם ובלי טלפון</div></div></div></div>`;
+    $('#app').innerHTML=`<div class="kiosk">${KBACK}<div class="kbody"><div class="kstart" data-k="start">${SCENE_START}<div class="sub" style="font-size:20px">פעם ראשונה בטועמיה?</div><div class="big">ברוכים הבאים!</div><div class="tap">לחצו כאן להירשם</div><div class="sub" style="font-size:18px">פחות מחצי דקה · בלי שם ובלי טלפון</div></div></div></div>`;
     $('.kiosk').onclick=kClick;return;
   }
   if(cur==='gender'){
     body=`<h1>ברוכים הבאים לטועמיה!</h1><p class="lead">פעם ראשונה פה? כמה שאלות קצרות, פחות מחצי דקה. בלי שם ובלי טלפון.</p>
-    <div class="kgrid"><button class="kopt" data-k="gender" data-v="m" style="min-height:120px;font-size:26px">אני בחור</button><button class="kopt" data-k="gender" data-v="f" style="min-height:120px;font-size:26px">אני בחורה</button></div>`;
+    <div class="kgrid"><button class="kopt gcard c-m" data-k="gender" data-v="m">${ico('man')}<span>אני בחור</span></button><button class="kopt gcard c-f" data-k="gender" data-v="f">${ico('woman')}<span>אני בחורה</span></button></div>`;
   }else if(cur==='source'){
     if(K.rabbiPick){
       body=`<h1>של איזה רב?</h1><p class="lead">&nbsp;</p><div class="kgrid">${[S.event.rabbi1,S.event.rabbi2].filter(Boolean).map(r=>`<button class="kopt wide" data-k="rabbi" data-v="${esc(r)}">${esc(r)}</button>`).join('')}<button class="kopt wide" data-k="rabbi" data-v="">${m?'לא בטוח':'לא בטוחה'}</button></div>`;
     }else body=`<h1>איך ${m?'הגעת':'הגעת'} לטועמיה?</h1><p class="lead">מה הביא אותך לפה הערב</p>
-    <div class="kgrid">${SOURCES.map(s=>`<button class="kopt src" data-k="source" data-v="${s[0]}">${srcIcon(s[0])}<span>${s[0]==='rabbi'?(m?'תלמיד של הרב המרצה':'תלמידה של הרב המרצה'):s[1]}</span></button>`).join('')}</div>`;
+    <div class="kgrid">${SOURCES.map(s=>`<button class="kopt src c-${(SRCM[s[0]]||SRCM.other)[1]}" data-k="source" data-v="${s[0]}">${srcIcon(s[0])}<span>${s[0]==='rabbi'?(m?'תלמיד של הרב המרצה':'תלמידה של הרב המרצה'):s[1]}</span></button>`).join('')}</div>`;
   }else if(cur==='region'){
-    body=`<h1>מאיפה ${m?'באת':'באת'}?</h1><p class="lead">&nbsp;</p><div class="kgrid">${REGIONS.map(r=>`<button class="kopt wide" data-k="region" data-v="${r[0]}" style="min-height:96px;font-size:26px">${m?'באתי':'באתי'} מה${r[1]}</button>`).join('')}</div>`;
+    body=`<h1>מאיפה ${m?'באת':'באת'}?</h1><p class="lead">&nbsp;</p>${regionBlock()}`;
   }else if(cur==='age'){
-    body=`<h1>${m?'בן כמה אתה?':'בת כמה את?'}</h1><p class="lead">&nbsp;</p><div class="kgrid">${AGES.map(a=>`<button class="kopt" data-k="age" data-v="${a}" style="min-height:90px;font-size:26px">${iso(a)}</button>`).join('')}</div>`;
+    body=`<h1>${m?'בן כמה אתה?':'בת כמה את?'}</h1><p class="lead">&nbsp;</p><div class="kgrid">${AGES.map((a,i)=>`<button class="kopt ag c-${AGEC[i]}" data-k="age" data-v="${a}">${ageIco(i)}<span>${iso(a)}</span></button>`).join('')}</div>`;
   }else if(cur==='yeshiva'){
     if(K.other){
       body=`<h1>איזו ישיבה?</h1><p class="lead">כתוב את השם</p><input class="t" id="k_oth" style="font-size:22px;min-height:60px" placeholder="שם הישיבה"><div class="kgrid" style="margin-top:14px"><button class="kopt wide" data-k="yOther">המשך</button></div>`;
@@ -595,21 +731,22 @@ function drawKiosk(){
       body=`<h1>באיזו ישיבה אתה לומד?</h1><p class="lead" style="margin-bottom:10px">אפשר להתחיל להקליד</p>
       <input class="t" id="k_q" style="font-size:20px;min-height:56px;margin-bottom:10px" placeholder="חיפוש ישיבה">
       <div class="kgrid" style="margin-bottom:10px">${Y_SPECIAL.map(y=>`<button class="kopt" data-k="yeshiva" data-v="${y}" style="min-height:58px;font-size:18px">${y}</button>`).join('')}<button class="kopt" data-k="yeshiva" data-v="${Y_NONE}" style="min-height:58px;font-size:18px">${Y_NONE}</button><button class="kopt" data-k="yOtherOpen" style="min-height:58px;font-size:18px">אחר</button></div>
-      ${top.length?`<div class="ysec" id="k_tops">הכי נבחרות</div><div class="ylist" id="k_top" style="max-height:none;margin-bottom:8px">${top.map(y=>`<button class="kopt" data-k="yeshiva" data-v="${esc(y)}">${esc(y)}</button>`).join('')}</div><div class="ysec">כל הישיבות</div>`:''}
-      <div class="ylist" id="k_yl">${list.filter(y=>!top.includes(y)).map(y=>`<button class="kopt" data-k="yeshiva" data-v="${esc(y)}">${esc(y)}</button>`).join('')}</div>
+      ${top.length?`<div class="ysec" id="k_tops">הכי נבחרות</div><div class="ylist" id="k_top" style="max-height:none;margin-bottom:8px">${top.map(y=>`<button class="kopt yv" data-k="yeshiva" data-v="${esc(y)}">${ybadge(y)}<span>${esc(y)}</span></button>`).join('')}</div><div class="ysec">כל הישיבות</div>`:''}
+      <div class="ylist" id="k_yl">${list.filter(y=>!top.includes(y)).map(y=>`<button class="kopt yv" data-k="yeshiva" data-v="${esc(y)}">${ybadge(y)}<span>${esc(y)}</span></button>`).join('')}</div>
       <div class="sub hide" id="k_none" style="margin-top:8px">לא מצאנו. אפשר ללחוץ "אחר" ולכתוב את השם.</div>`;
     }
   }else if(cur==='pay'){
     body=`<h1>איך ${m?'תרצה':'תרצי'} לשלם?</h1><p class="lead">הכניסה הערב ${nis(S.event.price)}. משלמים לקופאית לפי הקוד שיופיע.</p>
-    <div class="kgrid"><button class="kopt wide" data-k="pay" data-v="cash" style="min-height:90px;font-size:26px">מזומן</button><button class="kopt" data-k="pay" data-v="bit" style="min-height:90px;font-size:26px">ביט</button><button class="kopt" data-k="pay" data-v="credit" style="min-height:90px;font-size:26px">אשראי</button></div>`;
+    <div class="kgrid"><button class="kopt pk wide c-cash" data-k="pay" data-v="cash">${ico('cash')}<span>מזומן</span></button><button class="kopt pk c-bit" data-k="pay" data-v="bit">${ico('bit')}<span>ביט</span></button><button class="kopt pk c-credit" data-k="pay" data-v="credit">${ico('credit')}<span>אשראי</span></button></div>`;
   }else if(cur==='done'){
-    body=`<div class="done"><div style="font-size:24px;color:var(--muted)">תודה, ${m?'נרשמת':'נרשמת'}!</div><div class="codebig">${esc(K.code)}</div>
+    body=`<div class="done"><svg class="okc" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 18-20"/></svg><div style="font-size:24px;color:var(--muted)">תודה, ${m?'נרשמת':'נרשמת'}!</div>
+    <div class="ticket" role="group" aria-label="כרטיס כניסה, מספר ${esc(K.code)}"><div class="main"><div class="tk">כרטיס כניסה · טועמיה</div><div class="sub">${esc(S.event.date)}</div><div class="codebig">${esc(K.code)}</div><div class="sub">המספר שלך</div></div><div class="stub c-${d.payIntent||'other'}">${ico(d.payIntent||'cash')}<b>${PAY[d.payIntent]||''}</b><small>${nis(S.event.price)}</small></div><span class="stamp hide" id="k_stamp">שולם</span></div>
     <div style="font-size:22px">${m?'גש':'גשי'} לקופה, ${m?'תגיד':'תגידי'} את המספר ${m?'ותשלם':'ותשלמי'} ב${PAY[d.payIntent]||'קופה'}</div>
     ${PHONE?`<div class="sub" style="margin-top:8px">המספר נשמר בטלפון. אפשר גם לצלם את המסך.</div><div id="k_status" style="margin-top:14px"></div>`:''}
     ${d.payIntent==='bit'&&S.settings.bitLink?`<div style="margin-top:14px"><div class="qr" id="bitqr"></div><div class="sub">אפשר גם לסרוק ולשלם בביט, ואז להראות לקופאית</div></div>`:''}
     <button class="btn" data-k="restart" style="margin:22px auto 0;width:220px">${PHONE?'רישום של אדם נוסף':'סיום'}</button></div>`;
   }
-  $('#app').innerHTML=`<div class="kiosk"><div class="kbody">${prog}${body}
+  $('#app').innerHTML=`<div class="kiosk">${KBACK}<div class="kbody">${prog}${body}
   ${cur!=='done'?`<div class="kfoot">${K.step>0||K.rabbiPick||K.other?'<button class="btn sm" data-k="back">→ חזרה</button>':'<span></span>'}<span>הרישום אנונימי · טועמיה</span><a href="#home" class="sub" style="text-decoration:none;opacity:.35">·</a></div>`:''}</div></div>`;
   if(cur==='done'){if(d.payIntent==='bit'&&S.settings.bitLink)drawQR('bitqr',S.settings.bitLink,170);kArm(10)}else if(K.step>0)kArm(30);else clearTimeout(kIdle);
   const q=$('#k_q');if(q)q.oninput=()=>{const v=q.value.trim();let shown=0;
@@ -638,7 +775,7 @@ function kClick(e){
     const en=makeEntry({station:'kiosk',device:DEV.id,kind:'new',gender:K.data.gender,source:K.data.source,rabbi:K.data.rabbi||'',region:K.data.region,age:K.data.age,yeshiva:K.data.yeshiva||'',payIntent:v,payMethod:'pending',amount:S.event.price,code});
     enqueue({t:'add',e:en});
     K.done=true;if(PHONE)save('tk_mycode',{eventId:S.event.id,id:en.id,code,gender:K.data.gender,payIntent:v});S.myStatus=null;
-    return drawKiosk();
+    drawKiosk();confetti();return;
   }
 }
 
@@ -649,6 +786,7 @@ async function Live(){
   keepAwake();
   $('#app').innerHTML=`<div class="wrap">${header('לוח חי · '+esc(S.event.date))}
   <div class="grid g4" id="lv_m"></div>
+  <div class="grid g2" style="margin-top:12px"><div class="card"><div class="k">גברים ונשים</div><div class="donutrow" id="lv_donut"></div></div><div class="card"><div class="k">כיסוי עלויות הערב</div><div class="donutrow" id="lv_gauge"></div></div></div>
   <h2 class="sec">קצב כניסות (כל עמודה = 10 דקות)</h2><div class="card"><div class="lvbars" id="lv_bars"></div><div class="sub" id="lv_rate" style="margin-top:10px"></div></div>
   <h2 class="sec">כסף צפוי עד עכשיו</h2><div class="grid g3" id="lv_money"></div>
   <h2 class="sec">בקשות תשלום פתוחות</h2><div class="card" id="lv_p"></div></div>`;
@@ -662,9 +800,13 @@ async function Live(){
     L.forEach(e=>{const i=Math.floor((e.ts-B[0].t)/6e5);if(B[i])B[i].n+=e.count});
     const show=B.slice(-12);const mx=Math.max(1,...show.map(b=>b.n));
     $('#lv_bars').innerHTML=show.map(b=>`<div><span>${b.n||''}</span><i style="height:${b.n/mx*100}%"></i><span>${hm(b.t)}</span></div>`).join('');
+    const nm=sum(e=>e.gender==='m'),nf=sum(e=>e.gender==='f');
+    $('#lv_donut').innerHTML=donutSvg(nm,nf)+`<div class="legend"><span>${ico('man','m')} גברים <b>${nm}</b></span><span>${ico('woman','f')} נשים <b>${nf}</b></span></div>`;
+    const cost=Object.values(S.event.costs||{}).reduce((a,c)=>a+(Number(c)||0),0),rev=sum(e=>['cash','bit','credit'].includes(e.payMethod),'amount');
+    $('#lv_gauge').innerHTML=cost?gaugeSvg(rev/cost,`כיסוי עלויות ${Math.round(rev/cost*100)} אחוז`)+`<div class="legend"><span>הכנסות <b>${nis(rev)}</b></span><span>עלויות <b>${nis(cost)}</b></span></div>`:'<div class="sub">לא הוגדרו עלויות לערב. מגדירים בהגדרות או בסגירת הערב.</div>';
     $('#lv_rate').textContent=`ב-10 הדקות האחרונות נכנסו ${last10}.`;
-    $('#lv_money').innerHTML=['cash','bit','credit'].map(m=>`<div class="metric"><div class="k">${PAY[m]}</div><div class="kv">${nis(sum(e=>e.payMethod===m,'amount'))}</div></div>`).join('');
-    $('#lv_p').innerHTML=P.length?P.map(e=>{const mins=Math.floor((now-e.ts)/6e4);return `<div class="list-row"><div class="code">${esc(e.code)}</div><div>${e.gender==='m'?'בחור':'בחורה'} · ${PAY[e.payIntent]||''}</div><span class="sp"></span><span class="tag ${mins>=10?'red':'amber'}">${mins} דק׳</span></div>`}).join(''):'<div class="sub">אין בקשות פתוחות.</div>';
+    $('#lv_money').innerHTML=['cash','bit','credit'].map(m=>`<div class="metric pm c-${m}"><div class="k">${ico(m)} ${PAY[m]}</div><div class="kv">${nis(sum(e=>e.payMethod===m,'amount'))}</div></div>`).join('');
+    $('#lv_p').innerHTML=P.length?P.map(e=>{const mins=Math.floor((now-e.ts)/6e4);return `<div class="list-row"><div class="code">${esc(e.code)}</div><div>${e.gender==='m'?'בחור':'בחורה'} · ${PAY[e.payIntent]||''}</div><span class="sp"></span><span class="tag ${mins>=10?'red':'amber'}">${mins} דק׳</span></div>`}).join(''):`<div class="empty">${SCENE_TRAY}<div>אין בקשות פתוחות</div></div>`;
   };
   liveFn();
 }
@@ -710,7 +852,7 @@ async function Close(){
     const f=read();const r=calc(merged(),Object.assign({},ev,{costs:f.costs}));
     $('#cl_metrics').innerHTML=[['נכנסו',r.total],['גברים / נשים',`${r.men} / ${r.women}`],['חדשים',`${r.neu} (${r.total?Math.round(r.neu/r.total*100):0}%)`],['הכנסות לפי המערכת',nis(r.revenue)]].map(x=>`<div class="metric"><div class="k">${x[0]}</div><div class="kv">${x[1]}</div></div>`).join('');
     $('#cl_recon').innerHTML=['cash','bit','credit'].map(m=>{const a=f.close[m];const d=a==null?null:a-r.exp[m];
-      return `<tr><td>${PAY[m]}</td><td>${r.cnt[m]}</td><td>${nis(r.exp[m])}</td><td>${a==null?'—':nis(a)}</td><td>${d==null?'<span class="tag amber">להזין</span>':d===0?'<span class="tag green">תואם</span>':`<span class="tag red">${d>0?'עודף ':'חסר '}${nis(Math.abs(d))}</span>`}</td></tr>`}).join('')+`<tr><td>חינם</td><td>${r.cnt.free}</td><td>—</td><td>—</td><td></td></tr>`;
+      return `<tr><td>${ico(m,m,20)} ${PAY[m]}</td><td>${r.cnt[m]}</td><td>${nis(r.exp[m])}</td><td>${a==null?'—':nis(a)}</td><td>${d==null?'<span class="tag amber">להזין</span>':d===0?'<span class="tag green">תואם</span>':`<span class="tag red">${d>0?'עודף ':'חסר '}${nis(Math.abs(d))}</span>`}</td></tr>`}).join('')+`<tr><td>חינם</td><td>${r.cnt.free}</td><td>—</td><td>—</td><td></td></tr>`;
     $('#cl_pend').innerHTML=r.pending.length?`<span class="tag red">${r.pending.length} נרשמו באייפד ועדיין לא סומן שהם שילמו</span> <span class="sub">קודים: ${r.pending.map(e=>esc(e.code)).join(', ')}</span>`:'<span class="tag green">כל מי שנרשם באייפד סומן כמשלם</span>';
     const T=r.time;$('#cl_time').innerHTML=`<table class="tb"><thead><tr><th></th><th>גברים</th><th>נשים</th><th>סה״כ</th></tr></thead><tbody>
       <tr><td>לפני ${esc(ev.t1)}</td><td>${T.before.m}</td><td>${T.before.f}</td><td>${T.before.m+T.before.f}</td></tr>
@@ -752,10 +894,10 @@ async function Report(){
   };
   $('#r_go').onclick=go;go();
 }
-function bars(map,total,labeler){
+function bars(map,total,labeler,colorer){
   const arr=Object.entries(map).sort((a,b)=>b[1]-a[1]);if(!arr.length)return '<div class="sub">אין נתונים עדיין.</div>';
   const max=Math.max(...arr.map(x=>x[1]));
-  return arr.map(([k,v])=>`<div class="barrow"><div>${esc(labeler?labeler(k):k)}</div><div class="bartrack"><div class="bar" style="width:${max?v/max*100:0}%"></div></div><div>${v} <span class="sub">${total?Math.round(v/total*100):0}%</span></div></div>`).join('');
+  return arr.map(([k,v])=>`<div class="barrow ${colorer?'c-'+colorer(k):''}"><div>${esc(labeler?labeler(k):k)}</div><div class="bartrack"><div class="bar" style="width:${max?v/max*100:0}%"></div></div><div>${v} <span class="sub">${total?Math.round(v/total*100):0}%</span></div></div>`).join('');
 }
 function renderReport({events,entries}){
   events.sort((a,b)=>a.date.localeCompare(b.date));
@@ -770,19 +912,20 @@ function renderReport({events,entries}){
   const inY=yMen.filter(e=>e.yeshiva&&e.yeshiva!==Y_NONE).length;
   const rab=agg(entries.filter(e=>!e.voided&&e.source==='rabbi'&&e.rabbi),'rabbi');
   const net=T.costs-T.rev;
+  const closedEv=per.filter(p=>p.ev.status==='closed'&&p.r.total);if(closedEv.length)save('tk_avg',Math.round(closedEv.reduce((a,p)=>a+p.r.total,0)/closedEv.length));
   $('#r_out').innerHTML=`
   <div class="grid g4">${[['ערבים',events.length],['ממוצע לערב',Math.round(T.total/events.length)],['גברים / נשים',`${T.men} / ${T.women}`],['חדשים מכלל הנכנסים',`${T.total?Math.round(T.neu/T.total*100):0}%`],
     ['הכנסות',nis(T.rev)],['עלויות',nis(T.costs)],['עלות נטו',nis(net)],['עלות נטו לאדם',T.total?nis(net/T.total):'—']].map(x=>`<div class="metric"><div class="k">${x[0]}</div><div class="kv">${x[1]}</div></div>`).join('')}</div>
-  <h2 class="sec">ערב אחר ערב</h2>
+  ${secH('list','brand','ערב אחר ערב')}
   <div class="card" style="overflow:auto"><table class="tb"><thead><tr><th>תאריך</th><th>רבנים</th><th>נכנסו</th><th>גברים</th><th>נשים</th><th>חדשים</th><th>לפני השיעור השני</th><th>הכנסות</th><th>עלות נטו לאדם</th></tr></thead><tbody>
   ${per.map(({ev,r})=>`<tr><td>${esc(ev.date)}${ev.status==='open'?' <span class="tag amber">פתוח</span>':''}</td><td>${esc([ev.rabbi1,ev.rabbi2].filter(Boolean).join(' · '))}</td><td>${r.total}</td><td>${r.men}</td><td>${r.women}</td><td>${r.neu}</td><td>${r.time.before.m+r.time.before.f+r.time.first.m+r.time.first.f}</td><td>${nis(r.revenue)}</td><td>${r.total?nis((r.costs-r.revenue)/r.total):'—'}</td></tr>`).join('')}
   </tbody></table></div>
-  <h2 class="sec">איך הגיעו (${nAsked} נשאלו)</h2><div class="card">${bars(agg(asked,'source'),nAsked,k=>label(SOURCES,k))}</div>
-  ${Object.keys(rab).length?`<h2 class="sec">"תלמיד/ה של הרב", לפי רב</h2><div class="card">${bars(rab,Object.values(rab).reduce((a,b)=>a+b,0))}</div>`:''}
-  <h2 class="sec">חדשים לפי אזור (${nNew})</h2><div class="card">${bars(agg(N,'region'),nNew,k=>label(REGIONS,k))}</div>
-  <h2 class="sec">חדשים לפי גיל</h2><div class="card">${bars(agg(N,'age'),nNew,iso)}</div>
-  <h2 class="sec">בחורים חדשים: ישיבה</h2><div class="card"><div style="margin-bottom:8px"><b>${yCount?Math.round(inY/yCount*100):0}%</b> מהבחורים החדשים לומדים בישיבה או במכינה (${inY} מתוך ${yCount}).</div>${bars(agg(yMen,'yeshiva'),yCount)}</div>
-  <h2 class="sec">מתי מגיעים (כל הערבים)</h2><div class="card"><table class="tb"><thead><tr><th></th><th>גברים</th><th>נשים</th></tr></thead><tbody>
+  ${secH('compass','wa','איך הגיעו ('+nAsked+' נשאלו)')}<div class="card">${bars(agg(asked,'source'),nAsked,k=>label(SOURCES,k),k=>(SRCM[k]||SRCM.other)[1])}</div>
+  ${Object.keys(rab).length?`${secH('rabbi','rabbi','"תלמיד/ה של הרב", לפי רב')}<div class="card">${bars(rab,Object.values(rab).reduce((a,b)=>a+b,0))}</div>`:''}
+  ${secH('map','north','חדשים לפי אזור ('+nNew+')')}<div class="card">${bars(agg(N,'region'),nNew,k=>label(REGIONS,k),k=>k)}</div>
+  ${secH('cake','free','חדשים לפי גיל')}<div class="card">${bars(agg(N,'age'),nNew,iso,k=>AGEC[Math.max(0,AGES.indexOf(k))])}</div>
+  ${secH('book','credit','בחורים חדשים: ישיבה')}<div class="card"><div style="margin-bottom:8px"><b>${yCount?Math.round(inY/yCount*100):0}%</b> מהבחורים החדשים לומדים בישיבה או במכינה (${inY} מתוך ${yCount}).</div>${bars(agg(yMen,'yeshiva'),yCount,null,k=>YC[hashN(k)%YC.length])}</div>
+  ${secH('clock','m','מתי מגיעים (כל הערבים)')}<div class="card"><table class="tb"><thead><tr><th></th><th>גברים</th><th>נשים</th></tr></thead><tbody>
   ${[['before','לפני השיעור הראשון'],['first','בזמן השיעור הראשון'],['second','בזמן השיעור השני']].map(([k,l])=>{const m=per.reduce((a,{r})=>a+r.time[k].m,0),f=per.reduce((a,{r})=>a+r.time[k].f,0);return `<tr><td>${l}</td><td>${m}</td><td>${f}</td></tr>`}).join('')}
   </tbody></table></div>`;
 }
