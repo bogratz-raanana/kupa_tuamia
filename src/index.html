@@ -289,19 +289,28 @@ const DEFAULT_YESHIVOT=`אבינועם
 אור מאופיר
 אור עציון
 אור עקיבא
+אורות התורה / נתיבות ישראל (בת ים)
 אורות התורה והחסד אשקלון
 אורות יעקב רחובות
 אורות משה
 אורות שאול
 איילת השחר
 איתמר
+אמי"ת עפולה
 אפיקי דעת
+ארץ הצבי (פדואל)
 בינות
 בית אורות
 בית אל
+בני דוד (עלי)
+בני רחל
+בניין אריאל (פתח תקווה)
 ברכת יוסף (אלון מורה)
 ברכת משה
+בת עין
 גבעת אולגה
+גבעת שמואל (גב"ש)
+גופנה (בנימין)
 הגולן
 היכל אליהו
 הכותל
@@ -337,13 +346,16 @@ const DEFAULT_YESHIVOT=`אבינועם
 לב תל אביב
 מאור טוביה - קריית משה (מצפה יריחו)
 מדברה כעדן
+מור דרור (קצרין)
 מחנים
 מכון מאיר
+מעלה אליהו (תל אביב)
 מעלה גלבוע
 מעלות
 מרכז הרב
 נהריה
 נוה דקלים
+נחלת בנימין (מלאכי השלום)
 נחלת יוסף
 נחלת ישראל (מגדל העמק)
 ניר קריית ארבע
@@ -351,23 +363,31 @@ const DEFAULT_YESHIVOT=`אבינועם
 נתיב טפחות
 עוד יוסף חי (יצהר)
 עטרת ירושלים
+עטרת נחמיה
 עתניאל
 צלש רעננה
 קדומים
+קומי אורי (חריש)
+רבבה
 רמת גן
 רעותא
+שבות ישראל (אפרת)
 שבי חברון
 שדמות נריה
 שיח יצחק
 שילה
 שירת משה
+שלום ירושלים
 שלומי
 תורת החיים
+תפארת ישראל (יד בנימין)
 תקוע`;
 const YLOGO={"אבינועם": "y00.webp", "אור וישועה": "y01.webp", "אור מאופיר": "y02.webp", "אור עציון": "y03.webp", "אור עקיבא": "y04.webp", "אורות התורה והחסד אשקלון": "y05.webp", "אורות יעקב רחובות": "y06.webp", "אורות משה": "y07.webp", "אורות שאול": "y08.webp", "איילת השחר": "y09.webp", "איתמר": "y10.webp", "אפיקי דעת": "y11.webp", "בינות": "y12.webp", "בית אורות": "y13.webp", "בית אל": "y14.webp", "ברכת יוסף (אלון מורה)": "y16.webp", "ברכת משה": "y17.webp", "גבעת אולגה": "y18.webp", "הגולן": "y19.webp", "היכל אליהו": "y20.webp", "הכותל": "y21.webp", "המאירי": "y22.webp", "הסדר בית אל": "y23.webp", "הסדר בית שאן": "y24.webp", "הסדר דימונה": "y25.webp", "הסדר דרך חיים": "y26.webp", "הסדר חולון": "y27.webp", "הסדר ירוחם": "y28.webp", "הסדר מאיר הראל": "y29.webp", "הסדר מעלה אפרים": "y30.webp", "הסדר נוף הגליל": "y31.webp", "הסדר נתיבות": "y32.webp", "הסדר עכו": "y33.webp", "הסדר צפת": "y34.webp", "הסדר קריית גת": "y35.webp", "הסדר קריית שמונה": "y36.webp", "הסדר קרני שומרון": "y37.webp", "הסדר ראשון לציון": "y38.webp", "הסדר רמלה": "y39.webp", "הסדר רמת השרון": "y40.webp", "הסדר שעלבים": "y41.webp", "הר ברכה": "y42.webp", "הר המור": "y43.webp", "הר עציון": "y44.webp", "חומש": "y45.webp", "חיבורים עפולה": "y46.webp", "כרם ביבנה": "y47.webp", "כרמיאל": "y48.webp", "לב התורה": "y49.webp", "לב לדעת שדרות": "y50.webp", "לב תל אביב": "y51.webp", "מאור טוביה - קריית משה (מצפה יריחו)": "y52.webp", "מדברה כעדן": "y53.webp", "מחנים": "y54.webp", "מכון מאיר": "y55.webp", "מעלה גלבוע": "y56.webp", "מעלות": "y57.webp", "מרכז הרב": "y58.webp", "נהריה": "y59.webp", "נוה דקלים": "y60.webp", "נחלת יוסף": "y61.webp", "נחלת ישראל (מגדל העמק)": "y62.webp", "ניר קריית ארבע": "y63.webp", "נצר מטעי": "y64.webp", "נתיב טפחות": "y65.webp", "עוד יוסף חי (יצהר)": "y66.webp", "עטרת ירושלים": "y67.webp", "עתניאל": "y68.webp", "צלש רעננה": "y69.webp", "קדומים": "y70.webp", "רמת גן": "y71.webp", "רעותא": "y72.webp", "שבי חברון": "y73.webp", "שדמות נריה": "y74.webp", "שיח יצחק": "y75.webp", "שילה": "y76.webp", "שירת משה": "y77.webp", "שלומי": "y78.webp", "תורת החיים": "y79.webp", "תקוע": "y80.webp"};
-const ylnorm=s=>String(s).replace(/ישיבת |ישיבה /g,'').replace(/ההסדר/g,'הסדר').replace(/[\s\-–]+/g,' ').trim();
-const YLOGO_N=Object.fromEntries(Object.entries(YLOGO).map(([k,v])=>[ylnorm(k),v]));
-const ylogo=y=>YLOGO[y]||YLOGO_N[ylnorm(y)]||null;
+const ylnorm=s=>String(s||'').replace(/["'״׳]/g,'').replace(/נווה/g,'נוה').replace(/ישיבת|ישיבה|ההסדר|הסדר|מכינת/g,' ').replace(/[()\-–.,\/]/g,' ').replace(/\s+/g,' ').trim();
+const ylflag=s=>/הסדר/.test(s);
+const YLOGO_L=Object.entries(YLOGO).map(([k,v])=>({k,v,t:new Set(ylnorm(k).split(' ').filter(Boolean)),h:ylflag(k)}));
+const ylcache={};
+function ylogo(y){if(y in ylcache)return ylcache[y];let r=YLOGO[y]||null;if(!r){const t=new Set(ylnorm(y).split(' ').filter(Boolean));const h=ylflag(y);const ft=ylnorm(y).split(' ')[0];if(t.size){let best=0,tie=false,bv=null;for(const c of YLOGO_L){let i=0;t.forEach(x=>{if(c.t.has(x))i++});if(!i||(i<t.size&&i<c.t.size))continue;let sc=i/(t.size+c.t.size-i)+(c.h===h?.05:0);if(c.t.has(ft))sc+=.01;if(sc>best+1e-9){best=sc;bv=c.v;tie=false}else if(Math.abs(sc-best)<1e-9)tie=true}if(bv&&!tie&&best>=.2)r=bv}}return ylcache[y]=r}
 const yList=()=>{const s=(S.settings.yeshivot||'').trim();return (!s||s===OLD_Y_DEFAULT.trim()?DEFAULT_YESHIVOT:s)};
 const DEFAULT_SETTINGS={defaultPrice:15,t1:'21:15',t2:'22:15',bitLink:'',managerPin:'',yeshivot:DEFAULT_YESHIVOT,
   costs:{food:2700,rabbi1:700,rabbi2:1000,cleaning:350,sound:80,venue:0,other:0}};
@@ -835,10 +855,10 @@ function drawKiosk(){
   }
   $('#app').innerHTML=`<div class="kiosk">${KBACK}<div class="kbody">${prog}${body}
   ${cur!=='done'?`<div class="kfoot">${K.step>0||K.rabbiPick||K.other?'<button class="btn sm" data-k="back">→ חזרה</button>':'<span></span>'}<span>הרישום אנונימי · טועמיה</span><a href="#home" class="sub" style="text-decoration:none;opacity:.35">·</a></div>`:''}</div></div>`;
-  if(cur==='done'){if(d.payIntent==='bit'&&S.settings.bitLink)drawQR('bitqr',S.settings.bitLink,170);kArm(10)}else if(K.step>0)kArm(30);else clearTimeout(kIdle);
+  if(cur==='done'){if(d.payIntent==='bit'&&S.settings.bitLink)drawQR('bitqr',S.settings.bitLink,170);kArm(10)}else{clearTimeout(kIdle);hideIdle()}
   const q=$('#k_q');if(q)q.oninput=()=>{const v=q.value.trim();let shown=0;
     document.querySelectorAll('#k_yl .kopt,#k_top .kopt').forEach(b=>{const ok=!v||ymatch(b.dataset.v,v);b.classList.toggle('hide',!ok);if(ok)shown++});
-    const ts=$('#k_tops');if(ts)ts.classList.toggle('hide',!!v);const nn=$('#k_none');if(nn)nn.classList.toggle('hide',shown>0);kArm(30)};
+    const ts=$('#k_tops');if(ts)ts.classList.toggle('hide',!!v);const nn=$('#k_none');if(nn)nn.classList.toggle('hide',shown>0)};
   $('.kiosk').onclick=kClick;
 }
 function kClick(e){
