@@ -198,6 +198,7 @@ body.hasnet{padding-top:40px}
 .kopt.ag{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;font-size:26px;background:var(--f);border-color:var(--s)}
 .kopt.ag .vi{font-size:32px}
 .kopt.yv{display:flex;align-items:center;justify-content:flex-start;text-align:start;gap:10px}
+.yb.img{width:56px;height:44px;border-radius:12px;background:#fff;border-color:var(--line,#d9d9d9);padding:3px;overflow:hidden}.yb.img img{width:100%;height:100%;object-fit:contain;display:block}
 .yb{width:40px;height:40px;border-radius:50%;background:var(--f);border:2px solid var(--s);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .kopt.pk{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;font-size:26px;background:var(--f);border-color:var(--s)}
 .kopt.pk .vi{font-size:40px}
@@ -239,7 +240,7 @@ const AGES=['עד 18','18–21','22–25','26–30','31–40','40+'];
 const PAY={cash:'מזומן',bit:'ביט',credit:'אשראי',free:'חינם',pending:'ממתין לתשלום'};
 const Y_SPECIAL=['ישיבה תיכונית','מכינה קדם צבאית'];
 const Y_NONE='לא לומד בישיבה';
-const DEFAULT_YESHIVOT=`הר עציון (אלון שבות)
+const OLD_Y_DEFAULT=`הר עציון (אלון שבות)
 ירוחם
 שעלבים
 מעלות
@@ -283,6 +284,91 @@ const DEFAULT_YESHIVOT=`הר עציון (אלון שבות)
 מבשרת ציון
 שבי חברון
 בני דוד (עלי)`;
+const DEFAULT_YESHIVOT=`אבינועם
+אור וישועה
+אור מאופיר
+אור עציון
+אור עקיבא
+אורות התורה והחסד אשקלון
+אורות יעקב רחובות
+אורות משה
+אורות שאול
+איילת השחר
+איתמר
+אפיקי דעת
+בינות
+בית אורות
+בית אל
+ברכת יוסף (אלון מורה)
+ברכת משה
+גבעת אולגה
+הגולן
+היכל אליהו
+הכותל
+המאירי
+הסדר בית אל
+הסדר בית שאן
+הסדר דימונה
+הסדר דרך חיים
+הסדר חולון
+הסדר ירוחם
+הסדר מאיר הראל
+הסדר מעלה אפרים
+הסדר נוף הגליל
+הסדר נתיבות
+הסדר עכו
+הסדר צפת
+הסדר קריית גת
+הסדר קריית שמונה
+הסדר קרני שומרון
+הסדר ראשון לציון
+הסדר רמלה
+הסדר רמת השרון
+הסדר שעלבים
+הר ברכה
+הר המור
+הר עציון
+חומש
+חיבורים עפולה
+כרם ביבנה
+כרמיאל
+לב התורה
+לב לדעת שדרות
+לב תל אביב
+מאור טוביה - קריית משה (מצפה יריחו)
+מדברה כעדן
+מחנים
+מכון מאיר
+מעלה גלבוע
+מעלות
+מרכז הרב
+נהריה
+נוה דקלים
+נחלת יוסף
+נחלת ישראל (מגדל העמק)
+ניר קריית ארבע
+נצר מטעי
+נתיב טפחות
+עוד יוסף חי (יצהר)
+עטרת ירושלים
+עתניאל
+צלש רעננה
+קדומים
+רמת גן
+רעותא
+שבי חברון
+שדמות נריה
+שיח יצחק
+שילה
+שירת משה
+שלומי
+תורת החיים
+תקוע`;
+const YLOGO={"אבינועם": "y00.webp", "אור וישועה": "y01.webp", "אור מאופיר": "y02.webp", "אור עציון": "y03.webp", "אור עקיבא": "y04.webp", "אורות התורה והחסד אשקלון": "y05.webp", "אורות יעקב רחובות": "y06.webp", "אורות משה": "y07.webp", "אורות שאול": "y08.webp", "איילת השחר": "y09.webp", "איתמר": "y10.webp", "אפיקי דעת": "y11.webp", "בינות": "y12.webp", "בית אורות": "y13.webp", "בית אל": "y14.webp", "ברכת יוסף (אלון מורה)": "y16.webp", "ברכת משה": "y17.webp", "גבעת אולגה": "y18.webp", "הגולן": "y19.webp", "היכל אליהו": "y20.webp", "הכותל": "y21.webp", "המאירי": "y22.webp", "הסדר בית אל": "y23.webp", "הסדר בית שאן": "y24.webp", "הסדר דימונה": "y25.webp", "הסדר דרך חיים": "y26.webp", "הסדר חולון": "y27.webp", "הסדר ירוחם": "y28.webp", "הסדר מאיר הראל": "y29.webp", "הסדר מעלה אפרים": "y30.webp", "הסדר נוף הגליל": "y31.webp", "הסדר נתיבות": "y32.webp", "הסדר עכו": "y33.webp", "הסדר צפת": "y34.webp", "הסדר קריית גת": "y35.webp", "הסדר קריית שמונה": "y36.webp", "הסדר קרני שומרון": "y37.webp", "הסדר ראשון לציון": "y38.webp", "הסדר רמלה": "y39.webp", "הסדר רמת השרון": "y40.webp", "הסדר שעלבים": "y41.webp", "הר ברכה": "y42.webp", "הר המור": "y43.webp", "הר עציון": "y44.webp", "חומש": "y45.webp", "חיבורים עפולה": "y46.webp", "כרם ביבנה": "y47.webp", "כרמיאל": "y48.webp", "לב התורה": "y49.webp", "לב לדעת שדרות": "y50.webp", "לב תל אביב": "y51.webp", "מאור טוביה - קריית משה (מצפה יריחו)": "y52.webp", "מדברה כעדן": "y53.webp", "מחנים": "y54.webp", "מכון מאיר": "y55.webp", "מעלה גלבוע": "y56.webp", "מעלות": "y57.webp", "מרכז הרב": "y58.webp", "נהריה": "y59.webp", "נוה דקלים": "y60.webp", "נחלת יוסף": "y61.webp", "נחלת ישראל (מגדל העמק)": "y62.webp", "ניר קריית ארבע": "y63.webp", "נצר מטעי": "y64.webp", "נתיב טפחות": "y65.webp", "עוד יוסף חי (יצהר)": "y66.webp", "עטרת ירושלים": "y67.webp", "עתניאל": "y68.webp", "צלש רעננה": "y69.webp", "קדומים": "y70.webp", "רמת גן": "y71.webp", "רעותא": "y72.webp", "שבי חברון": "y73.webp", "שדמות נריה": "y74.webp", "שיח יצחק": "y75.webp", "שילה": "y76.webp", "שירת משה": "y77.webp", "שלומי": "y78.webp", "תורת החיים": "y79.webp", "תקוע": "y80.webp"};
+const ylnorm=s=>String(s).replace(/ישיבת |ישיבה /g,'').replace(/ההסדר/g,'הסדר').replace(/[\s\-–]+/g,' ').trim();
+const YLOGO_N=Object.fromEntries(Object.entries(YLOGO).map(([k,v])=>[ylnorm(k),v]));
+const ylogo=y=>YLOGO[y]||YLOGO_N[ylnorm(y)]||null;
+const yList=()=>{const s=(S.settings.yeshivot||'').trim();return (!s||s===OLD_Y_DEFAULT.trim()?DEFAULT_YESHIVOT:s)};
 const DEFAULT_SETTINGS={defaultPrice:15,t1:'21:15',t2:'22:15',bitLink:'',managerPin:'',yeshivot:DEFAULT_YESHIVOT,
   costs:{food:2700,rabbi1:700,rabbi2:1000,cleaning:350,sound:80,venue:0,other:0}};
 const COST_LABELS={food:'חמין וקוגלים',rabbi1:'רב שיעור ראשון',rabbi2:'רב שיעור שני',cleaning:'ניקיון ומחיצות',sound:'סאונד',venue:'מקום',other:'אחר'};
@@ -347,7 +433,7 @@ const IC={
 const ico=(n,c,sz)=>`<svg class="vi${c?' c-'+c:''}" viewBox="0 0 24 24" aria-hidden="true"${sz?` style="font-size:${sz}px"`:''}>${IC[n]||''}</svg>`;
 const SRCM={wa_status:['wa_status','wa'],wa_group:['wa_group','wa'],friend:['friend','friend'],facebook:['facebook','fb'],instagram:['instagram','ig'],tiktok:['tiktok','tt'],rabbi:['rabbi','rabbi'],other:['other','other']};
 const hashN=t=>[...String(t)].reduce((a,c)=>a+c.charCodeAt(0),0);
-const ybadge=y=>{const c=YC[hashN(y)%YC.length];return `<span class="yb c-${c}" aria-hidden="true">${ico('yeshiva',null,24)}</span>`};
+const ybadge=y=>{const c=YC[hashN(y)%YC.length];const lg=ylogo(y);if(lg)return `<span class="yb img" aria-hidden="true"><img src="logos/${lg}" alt="" loading="lazy" decoding="async"></span>`;return `<span class="yb c-${c}" aria-hidden="true">${ico('yeshiva',null,24)}</span>`};
 const ageIco=i=>`<svg class="vi c-${AGEC[i]}" viewBox="0 0 24 24" aria-hidden="true">${[0,1,2,3,4,5].map(j=>`<rect x="${2.5+j*3.4}" y="${20-(4+j*2.7)}" width="2.6" height="${4+j*2.7}" rx="1.1" class="${j<=i?'d':'s'}" ${j<=i?'':'opacity=".3"'}/>`).join('')}</svg>`;
 const payTint=p=>'c-'+p;
 const secH=(ic,c,t)=>`<h2 class="sec"><span class="hico">${ico(ic,c)}</span>${t}</h2>`;
@@ -727,7 +813,7 @@ function drawKiosk(){
     if(K.other){
       body=`<h1>איזו ישיבה?</h1><p class="lead">כתוב את השם</p><input class="t" id="k_oth" style="font-size:22px;min-height:60px" placeholder="שם הישיבה"><div class="kgrid" style="margin-top:14px"><button class="kopt wide" data-k="yOther">המשך</button></div>`;
     }else{
-      const list=S.settings.yeshivot.split('\n').map(s=>s.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'he'));
+      const list=yList().split('\n').map(s=>s.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'he'));
       const yc=load('tk_ycount',{});const top=Object.entries(yc).filter(([k])=>list.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
       body=`<h1>באיזו ישיבה אתה לומד?</h1><p class="lead" style="margin-bottom:10px">אפשר להתחיל להקליד</p>
       <input class="t" id="k_q" style="font-size:20px;min-height:56px;margin-bottom:10px" placeholder="חיפוש ישיבה">
@@ -944,7 +1030,7 @@ async function Settings(){
   <label class="f">קוד מנהל (לפתיחה, סגירה, דוחות והגדרות; ריק = בלי קוד)</label><input class="t" id="s_pin" value="${esc(s.managerPin||'')}" inputmode="numeric" placeholder="${s.hasPin?'יש קוד שמור. השאר ריק כדי לא לשנות':''}">
   <label class="f">קישור תשלום בביט (לא חובה; אם יש, מוצג QR באייפד)</label><input class="t" id="s_bit" value="${esc(s.bitLink)}" dir="ltr">
   <h2 class="sec">עלויות ברירת מחדל לערב</h2><div class="grid g3 rs">${Object.keys(COST_LABELS).map(k=>`<div><label class="f">${COST_LABELS[k]}</label><input class="t sc" data-c="${k}" type="number" value="${s.costs[k]??0}"></div>`).join('')}</div>
-  <h2 class="sec">רשימת הישיבות (שורה לכל ישיבה)</h2><textarea class="t" id="s_y">${esc(s.yeshivot)}</textarea>
+  <h2 class="sec">רשימת הישיבות (שורה לכל ישיבה)</h2><textarea class="t" id="s_y">${esc(yList())}</textarea>
   <button class="btn primary" id="s_save" style="width:100%;margin-top:14px">שמירה</button></div>
   ${(IS_GAS||SERVER)?'':`<h2 class="sec">מצב הדגמה</h2><div class="card"><div class="sub">הנתונים נשמרים רק בדפדפן הזה. כדי לראות סנכרון, פותחים את הקופה ואת עמדת הרישום בשתי לשוניות.</div><div class="grid g2" style="margin-top:10px"><button class="btn" id="s_demo">טעינת 4 ערבי דוגמה לדוחות</button><button class="btn danger" id="s_reset">מחיקת כל הנתונים</button></div></div>`}
   </div>`;

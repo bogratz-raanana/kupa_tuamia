@@ -45,7 +45,7 @@ with sync_playwright() as p:
     k.click("[data-k=age][data-v='18–21']"); k.wait_for_timeout(200)
     k.fill("#k_q", "שעל"); k.wait_for_timeout(200)
     k.screenshot(path=f"{OUT}/5_kiosk_yeshiva.png")
-    k.click("[data-k=yeshiva][data-v='שעלבים']")
+    k.click("[data-k=yeshiva][data-v='הסדר שעלבים']")
     k.screenshot(path=f"{OUT}/6_kiosk_pay.png")
     k.click("[data-k=pay][data-v=cash]"); k.wait_for_timeout(300)
     k.screenshot(path=f"{OUT}/7_kiosk_done.png")

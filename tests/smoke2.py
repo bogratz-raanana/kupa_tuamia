@@ -39,12 +39,12 @@ with sync_playwright() as p:
     k.click("[data-k=source][data-v=wa_group]"); k.click("[data-k=region][data-v=center]"); k.click("[data-k=age][data-v='18–21']")
     k.fill("#k_q", "קרית שמונה"); k.wait_for_timeout(150)
     vis = k.locator("#k_yl .kopt:not(.hide)").all_inner_texts(); print("fuzzy:", vis)
-    k.fill("#k_q", ""); k.click("[data-k=yeshiva][data-v='שעלבים']"); k.click("[data-k=pay][data-v=cash]"); k.wait_for_timeout(200)
+    k.fill("#k_q", ""); k.click("[data-k=yeshiva][data-v='הסדר שעלבים']"); k.click("[data-k=pay][data-v=cash]"); k.wait_for_timeout(200)
     code1 = k.inner_text(".codebig"); k.click("[data-k=restart]"); k.wait_for_timeout(150)
     k.click("[data-k=start]"); k.click("[data-k=gender][data-v=m]"); k.click("[data-k=source][data-v=friend]"); k.click("[data-k=region][data-v=north]"); k.click("[data-k=age][data-v='22–25']"); k.wait_for_timeout(150)
     k.screenshot(path=f"{OUT}/6_kiosk_yeshiva_top.png")
     assert k.locator("#k_top").count() == 1, "popular section"
-    k.click("[data-k=yeshiva][data-v='שעלבים']"); k.click("[data-k=pay][data-v=bit]"); k.wait_for_timeout(200)
+    k.click("[data-k=yeshiva][data-v='הסדר שעלבים']"); k.click("[data-k=pay][data-v=bit]"); k.wait_for_timeout(200)
     # phone
     ph = ctx.new_page(); ph.on("pageerror", lambda e: errors.append("phone: " + str(e)))
     ph.goto(URL + "#join"); ph.wait_for_timeout(300)
