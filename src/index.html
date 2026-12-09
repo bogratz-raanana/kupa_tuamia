@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קופת טועמיה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee;--card:#fff;--ink:#1d1b17;--muted:#6b665c;--line:#e4e0d6;
+  --brand:#2f4b3c;--brand-soft:#e3ece6;
+  --green:#2e7d4f;--green-soft:#e2f2e8;
+  --blue:#2459a6;--blue-soft:#e4edf9;
+  --amber:#9a5b08;--amber-soft:#fbeed6;
+  --red:#b3261e;--red-soft:#fbe5e3;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:17px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.top h1{font-size:22px;margin:0;font-weight:700;color:var(--brand)}
+.sub{color:var(--muted);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;background:var(--card);border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.dot.off{background:var(--amber)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:620px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3.rs{grid-template-columns:1fr}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r);padding:12px 14px;border:1px solid var(--line);background:var(--card);font-weight:500;min-height:48px;transition:transform .06s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:#efc9c5}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.pay{min-height:92px;font-size:22px;font-weight:700;flex-direction:column;gap:2px}
+.pay small{font-size:13px;font-weight:400;color:var(--muted)}
+.pay.cash{background:var(--green-soft);border-color:#bfe0cb;color:#1d5a37}
+.pay.bit{background:var(--blue-soft);border-color:#c3d5f0;color:#183f78}
+.pay.credit{background:#efe9f7;border-color:#d9cdec;color:#47306e}
+.pay.free{background:#f0eee8;color:#4a463e}
+.toggle-on{background:var(--amber-soft)!important;border-color:#f0cf95!important;color:var(--amber)!important}
+.big-num{font-size:54px;font-weight:700;line-height:1;color:var(--brand)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.stats b{color:var(--ink);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;min-height:52px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+label.f{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input.t,select.t,textarea.t{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+textarea.t{min-height:160px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{flex:1}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.list-row:first-child{border-top:0}
+.code{font-weight:700;font-size:22px;color:var(--brand);min-width:54px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.overlay{position:fixed;inset:0;background:rgba(25,22,18,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+.sheet{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+@media(min-width:700px){.overlay{align-items:center}}
+.sheet h2{margin:0 0 12px;font-size:20px}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:40;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th,.tb td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+.tb th{color:var(--muted);font-weight:500}
+.bar{height:10px;border-radius:5px;background:var(--brand)}
+.barrow{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bartrack{background:#eeebe3;border-radius:5px;overflow:hidden}
+.k{font-size:13px;color:var(--muted)}
+.kv{font-size:26px;font-weight:700}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+h2.sec{font-size:18px;margin:22px 0 10px}
+/* kiosk */
+.kiosk{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.kiosk .kbody{flex:1;max-width:760px;width:100%;margin:0 auto;padding:22px 20px;display:flex;flex-direction:column}
+.kiosk h1{font-size:32px;margin:6px 0 6px;color:var(--brand)}
+.kiosk .lead{font-size:19px;color:var(--muted);margin:0 0 20px}
+.kgrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kopt{min-height:78px;font-size:21px;font-weight:500;border-radius:16px;background:var(--card);border:1.5px solid var(--line);padding:10px}
+.kopt:active{background:var(--brand-soft)}
+.kopt.wide{grid-column:1/-1}
+.kfoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--muted);font-size:14px}
+.kprog{display:flex;gap:6px;margin-bottom:8px}
+.kprog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.kprog i.on{background:var(--brand)}
+.ylist{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:46vh;overflow:auto;padding:2px}
+.ylist .kopt{min-height:58px;font-size:18px}
+.done{text-align:center;margin:auto}
+.done .codebig{font-size:110px;font-weight:700;color:var(--brand);line-height:1;margin:14px 0}
+.qr{display:inline-block;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.hide{display:none!important}
+
+a.btn{color:inherit;text-decoration:none}
+:root[data-theme=dark]{--bg:#121412;--card:#1d201d;--ink:#f1efe8;--muted:#a6a398;--line:#33372f;--brand:#8fd1a8;--brand-soft:#21362a;--green-soft:#1d3a28;--blue-soft:#1b2d47;--amber:#f2b851;--amber-soft:#3d2c10;--red:#ff8a80;--red-soft:#3f1d1a;--green:#7fd39e}
+[data-theme=dark] .pay.cash{color:#a8e6bf;border-color:#2c5a3d}
+[data-theme=dark] .pay.bit{color:#aecbf5;border-color:#2c4670}
+[data-theme=dark] .pay.credit{background:#2a2238;color:#d2c2f0;border-color:#463a5e}
+[data-theme=dark] .pay.free{background:#262622;color:#d8d5cc}
+[data-theme=dark] input.t,[data-theme=dark] textarea.t{background:#151715}
+[data-theme=dark] .btn.primary{color:#10231a}
+[data-theme=dark] .toast{background:#f1efe8;color:#121412}
+[data-theme=dark] .toast button{color:#1d5a37}
+[data-theme=dark] .bartrack{background:#2a2d28}
+.pay{min-height:96px;font-size:26px}
+.cashier{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
+.cashier .scroll{flex:1}
+.paybar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:14px;z-index:5}
+.otherside .paybar{box-shadow:0 0 0 4px var(--amber) inset;border-radius:16px;padding-inline:10px}
+.osbanner{background:var(--amber-soft);color:var(--amber);font-weight:700;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px}
+body.flash{animation:flash .45s}
+@keyframes flash{0%{background:var(--green-soft)}100%{background:var(--bg)}}
+.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.2)}}
+.toast.action{pointer-events:auto;display:flex;gap:16px;align-items:center}
+.toast button{color:#9fe0b7;font-weight:700;text-decoration:underline;padding:4px}
+.netbar{position:fixed;top:0;left:0;right:0;z-index:30;text-align:center;font-weight:700;padding:9px;font-size:15px}
+.netbar.off{background:#f2c14e;color:#3a2a00}
+.netbar.ok{background:#2e7d4f;color:#fff}
+body.hasnet{padding-top:40px}
+.quickwrap{position:fixed;inset:0;z-index:25}
+.quick{position:absolute;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.quick .qb{display:flex;gap:8px;margin-top:8px}
+.quick .qb button{flex:1;min-height:62px;font-size:26px;font-weight:700;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+.keypad button{min-height:68px;font-size:30px;font-weight:700;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.kdisp{font-size:56px;font-weight:700;text-align:center;letter-spacing:.3em;min-height:72px;color:var(--brand);direction:ltr}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.old{border-color:var(--red)!important;background:var(--red-soft)!important}
+.kopt.src{display:flex;align-items:center;gap:12px;text-align:start;padding-inline:14px}
+.ic{display:inline-flex;flex:none;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.idle{position:fixed;bottom:0;right:0;height:6px;background:var(--brand);z-index:10;opacity:.7}
+.kstart{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;cursor:pointer;min-height:80vh}
+.kstart .big{font-size:46px;font-weight:700;color:var(--brand);line-height:1.15}
+.kstart .tap{padding:26px 52px;border-radius:999px;background:var(--brand);color:#fff;font-size:30px;font-weight:700;animation:pulse 2s infinite}
+[data-theme=dark] .kstart .tap{color:#10231a}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.ysec{font-size:14px;color:var(--muted);margin:6px 0}
+.lvbars{display:flex;align-items:flex-end;gap:6px;height:140px;direction:ltr}
+.lvbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted)}
+.lvbars i{display:block;width:100%;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============ קבועים ============ */
+const SOURCES=[['wa_status','סטטוס בוואטסאפ'],['wa_group','קבוצת וואטסאפ'],['friend','חבר/ה'],['facebook','פייסבוק'],['instagram','אינסטגרם'],['tiktok','טיקטוק'],['rabbi','תלמיד/ה של הרב המרצה'],['other','אחר']];
+const REGIONS=[['north','צפון'],['center','מרכז'],['south','דרום']];
+const AGES=['עד 18','18–21','22–25','26–30','31–40','40+'];
+const PAY={cash:'מזומן',bit:'ביט',credit:'אשראי',free:'חינם',pending:'ממתין לתשלום'};
+const Y_SPECIAL=['ישיבה תיכונית','מכינה קדם צבאית'];
+const Y_NONE='לא לומד בישיבה';
+const DEFAULT_YESHIVOT=`הר עציון (אלון שבות)
+ירוחם
+שעלבים
+מעלות
+קרני שומרון
+אורות שאול
+ברכת משה (מעלה אדומים)
+שדרות
+נתיבות
+אור עציון (מרכז שפירא)
+כרם ביבנה
+קריית שמונה
+שלומי
+חספין (רמת הגולן)
+עתניאל
+בית שאן
+ראשון לציון
+חולון
+פתח תקווה
+רמת גן
+רחובות
+יפו
+אילת
+יתיר
+מעלה גלבוע
+קריית ארבע (ניר)
+צפת
+עכו
+כרמיאל
+מצפה רמון
+ימית (אשקלון)
+שבות ישראל (אפרת)
+תפוח
+הכותל
+מרכז הרב
+הר המור
+עטרת כהנים
+בית אל
+אלון מורה
+הר ברכה
+מצפה יריחו
+מבשרת ציון
+שבי חברון
+בני דוד (עלי)`;
+const DEFAULT_SETTINGS={defaultPrice:15,t1:'21:15',t2:'22:15',bitLink:'',managerPin:'',yeshivot:DEFAULT_YESHIVOT,
+  costs:{food:2700,rabbi1:700,rabbi2:1000,cleaning:350,sound:80,venue:0,other:0}};
+const COST_LABELS={food:'חמין וקוגלים',rabbi1:'רב שיעור ראשון',rabbi2:'רב שיעור שני',cleaning:'ניקיון ומחיצות',sound:'סאונד',venue:'מקום',other:'אחר'};
+
+/* ============ עזרים ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const nis=n=>'₪'+Math.round(n||0).toLocaleString('he-IL');
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const todayISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const hm=ts=>{const d=new Date(ts);return d.toTimeString().slice(0,5)};
+const iso=a=>'\u2066'+a+'\u2069';
+const label=(arr,k)=>(arr.find(x=>x[0]===k)||[,k||'—'])[1];
+let toastT;function toast(m,act,fn,ms){const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m;t.appendChild(sp);t.classList.toggle('action',!!act);if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.classList.remove('show','action');fn()};t.appendChild(b)}t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show','action'),ms||(act?5000:1600))}
+function feedback(){try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');const n=$('#c_total');if(n){n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}}
+let wl=null;function keepAwake(){try{if('wakeLock' in navigator&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&['cashier','kiosk','live'].includes(screen))keepAwake()});
+function applyTheme(){document.documentElement.dataset.theme=load('tk_theme','light')}
+function toggleTheme(){save('tk_theme',load('tk_theme','light')==='dark'?'light':'dark');applyTheme();route()}
+applyTheme();
+
+function ask(msg,input){return new Promise(res=>{const ov=document.createElement('div');ov.className='overlay';
+  ov.innerHTML=`<div class="sheet"><h2>${esc(msg)}</h2>${input?'<input class="t" id="ask_in" type="password" inputmode="numeric">':''}<div class="grid g2" style="margin-top:14px"><button class="btn ghost" data-r="0">ביטול</button><button class="btn primary" data-r="1">אישור</button></div></div>`;
+  document.body.appendChild(ov);const i=ov.querySelector('#ask_in');if(i)i.focus();
+  ov.onclick=e=>{const b=e.target.closest('[data-r]');if(!b&&e.target!==ov)return;ov.remove();const ok=b&&b.dataset.r==='1';res(input?(ok?i.value:null):ok)}})}
+function alert(m){toast(m)}
+
+/* ============ שכבת נתונים: Apps Script או מקומי ============ */
+const IS_GAS=typeof google!=='undefined'&&google.script&&google.script.run;
+/* שרת Supabase. המפתח הציבורי (publishable) בטוח לשימוש בדפדפן: כל הגישה עוברת דרך פונקציות kupa_* בלבד */
+const SB=/*SB-CONFIG*/{url:'https://kiqbnvhuncjcemlgojhx.supabase.co',key:'sb_publishable_BodkgropLiX9I7RkQa2tLA_wWREJGTk'}/*/SB-CONFIG*/;
+const SERVER=!IS_GAS&&!!SB&&!/[?&]demo/.test(location.search);
+const RPC={getBootstrap:['kupa_get_bootstrap',[]],checkPin:['kupa_check_pin',['p_pin']],saveSettings:['kupa_save_settings',['p_pin','p_settings']],
+  openEvent:['kupa_open_event',['p_pin','p_event']],updateEvent:['kupa_update_event',['p_pin','p_id','p_patch']],applyOps:['kupa_apply_ops',['p_ops']],
+  getEventState:['kupa_get_event_state',['p_id']],getReport:['kupa_get_report',['p_pin','p_from','p_to']],getEntryStatus:['kupa_get_entry_status',['p_id']]};
+async function rpc(fn,args){
+  const [name,params]=RPC[fn];const body={};params.forEach((k,i)=>body[k]=args[i]);
+  const r=await fetch(SB.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((t&&t.message)||'שגיאת שרת');
+  return t;
+}
+const APP_URL=(typeof window.__APP_URL==='string'&&window.__APP_URL)||location.href.split('#')[0];
+
+const LocalBackend={
+  _db(){return load('tk_db',{settings:null,events:[],entries:[]})},
+  _w(db){save('tk_db',db)},
+  _pin(db,pin){const p=(db.settings||{}).managerPin;if(p&&p!==pin)throw new Error('קוד מנהל שגוי')},
+  getBootstrap(){const db=this._db();return{settings:Object.assign({},DEFAULT_SETTINGS,db.settings||{}),event:db.events.find(e=>e.status==='open')||null}},
+  checkPin(pin){this._pin(this._db(),pin);return true},
+  saveSettings(pin,s){const db=this._db();this._pin(db,pin);db.settings=s;this._w(db);return true},
+  openEvent(pin,ev){const db=this._db();this._pin(db,pin);if(db.events.some(e=>e.status==='open'))throw new Error('כבר יש ערב פתוח');db.events.push(ev);this._w(db);return ev},
+  updateEvent(pin,id,patch){const db=this._db();this._pin(db,pin);const e=db.events.find(x=>x.id===id);Object.assign(e,patch);this._w(db);return e},
+  applyOps(ops){const db=this._db();for(const op of ops){if(op.t==='add'){if(!db.entries.some(e=>e.id===op.e.id))db.entries.push(op.e)}else if(op.t==='patch'){const e=db.entries.find(x=>x.id===op.id);if(e)Object.assign(e,op.p)}}this._w(db);return true},
+  getEventState(id){const db=this._db();return{event:db.events.find(e=>e.id===id)||null,entries:db.entries.filter(e=>e.eventId===id)}},
+  getReport(pin,from,to){const db=this._db();this._pin(db,pin);const evs=db.events.filter(e=>e.date>=from&&e.date<=to);const ids=new Set(evs.map(e=>e.id));return{events:evs,entries:db.entries.filter(e=>ids.has(e.eventId))}},
+  resetAll(){localStorage.removeItem('tk_db');localStorage.removeItem('tk_queue')},
+};
+function api(fn,...args){
+  if(SERVER)return rpc(fn,args);
+  if(IS_GAS)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error(e&&e.message||e)))[fn](...args));
+  return new Promise((res,rej)=>setTimeout(()=>{try{res(JSON.parse(JSON.stringify(LocalBackend[fn](...args))))}catch(e){rej(e)}},60));
+}
+
+/* ============ מצב ============ */
+const S={settings:Object.assign({},DEFAULT_SETTINGS),event:null,entries:[],queue:load('tk_queue',[]),online:true,ready:false,pin:sessionStorage.getItem('tk_pin')||'',otherSide:false,undo:[]};
+const DEV=load('tk_device',null)||(()=>{const d={id:'D'+Math.random().toString(36).slice(2,6).toUpperCase(),side:''};save('tk_device',d);return d})();
+
+function merged(){
+  const m=new Map(S.entries.map(e=>[e.id,Object.assign({},e)]));
+  for(const op of S.queue){if(op.t==='add'){if(!m.has(op.e.id))m.set(op.e.id,Object.assign({},op.e))}else{const x=m.get(op.id);if(x)Object.assign(x,op.p)}}
+  return [...m.values()].filter(e=>S.event&&e.eventId===S.event.id);
+}
+const live=()=>merged().filter(e=>!e.voided);
+function enqueue(op){S.queue.push(op);save('tk_queue',S.queue);refresh();sync()}
+
+let syncing=false;
+async function sync(){
+  if(syncing)return;syncing=true;
+  try{
+    if(S.queue.length){const ops=S.queue.slice();await api('applyOps',ops);S.queue=S.queue.slice(ops.length);save('tk_queue',S.queue)}
+    if(SERVER&&screen==='join'){
+      const b=await api('getBootstrap');S.settings=Object.assign({},DEFAULT_SETTINGS,b.settings);
+      const ev=b.event;
+      if(!ev){if(S.event){S.event=null;route()}}
+      else if(!S.event||S.event.id!==ev.id){S.event=ev;route()}
+      const mine=load('tk_mycode',null);
+      if(mine&&S.event&&mine.eventId===S.event.id)S.myStatus=await api('getEntryStatus',mine.id);
+    }
+    else if(S.event){const r=await api('getEventState',S.event.id);S.entries=r.entries;if(r.event)S.event=r.event;if(S.event.status!=='open'){S.event=null;S.entries=[];route()}}
+    else{const b=await api('getBootstrap');S.settings=Object.assign({},DEFAULT_SETTINGS,b.settings);if(b.event){S.event=b.event;route()}}
+    S.online=true;
+  }catch(e){S.online=false}
+  finally{syncing=false;refresh()}
+}
+setInterval(sync,4000);
+window.addEventListener('online',sync);
+
+/* ============ ניתוב ============ */
+let screen='home',liveFn=null;
+function route(){
+  const h=(location.hash||'#home').slice(1);screen=h;liveFn=null;
+  const map={home:Home,cashier:Cashier,kiosk:()=>Kiosk(false),join:()=>Kiosk(true),open:OpenEvent,live:Live,close:Close,report:Report,settings:Settings};
+  (map[h]||Home)();
+}
+window.addEventListener('hashchange',route);
+let netWasOff=false,qSince=0,netOkT;
+function netBar(){
+  let b=$('#netbar');if(!b){b=document.createElement('div');b.id='netbar';b.className='netbar hide';document.body.appendChild(b)}
+  const hideFor=['kiosk','join'].includes(screen);const q=S.queue.length;
+  if(q&&!qSince)qSince=Date.now();if(!q)qSince=0;
+  const stuck=q&&Date.now()-qSince>6000;
+  if(!hideFor&&(!S.online||stuck)){netWasOff=true;clearTimeout(netOkT);b.className='netbar off';b.textContent=`אין חיבור לשרת. הכניסות נשמרות בטלפון${q?` (${q} ממתינות)`:''} ויסונכרנו לבד.`;document.body.classList.add('hasnet');return}
+  if(netWasOff&&!q){netWasOff=false;b.className='netbar ok';b.textContent='✓ החיבור חזר. הכל סונכרן.';document.body.classList.add('hasnet');clearTimeout(netOkT);netOkT=setTimeout(()=>{b.className='netbar hide';document.body.classList.remove('hasnet')},2500);return}
+  if(!b.classList.contains('ok')){b.className='netbar hide';document.body.classList.remove('hasnet')}
+}
+function refresh(){const s=$('#syncpill');if(s)s.innerHTML=syncPill();netBar();if(liveFn)liveFn()}
+function syncPill(){const q=S.queue.length;return `<span class="dot ${S.online?'':'off'}"></span>${S.online?(q?'מסנכרן…':'מחובר'):'לא מקוון – נשמר במכשיר'+(q?` (${q})`:'')}`}
+function header(title,back=true){const dark=load('tk_theme','light')==='dark';return `<div class="top noprint"><div class="row">${back?'<a class="btn sm ghost" href="#home">→ ראשי</a>':''}<h1>${title}</h1></div><div class="row"><button class="btn sm ghost" onclick="toggleTheme()">${dark?'מצב בהיר':'מצב כהה'}</button><span class="pill" id="syncpill">${syncPill()}</span></div></div>`}
+
+async function needPin(){
+  if(!(S.settings.managerPin||S.settings.hasPin))return true;
+  if(S.pin)return true;
+  const p=await ask('קוד מנהל',true);if(p===null)return false;
+  try{await api('checkPin',p);S.pin=p;sessionStorage.setItem('tk_pin',p);return true}catch(e){alert(e.message);return false}
+}
+
+/* ============ מסך ראשי ============ */
+function Home(){
+  const ev=S.event;const L=live();
+  const total=L.reduce((a,e)=>a+e.count,0);
+  $('#app').innerHTML=`<div class="wrap">${header('קופת טועמיה',false)}
+  <div class="card" style="margin-bottom:14px">
+    ${ev?`<div class="row"><div><div class="sub">ערב פתוח</div><div style="font-size:20px;font-weight:700">${esc(ev.date)} · כניסה ${nis(ev.price)}</div>
+    <div class="sub">${esc(ev.rabbi1||'—')} (${esc(ev.t1)}) · ${esc(ev.rabbi2||'—')} (${esc(ev.t2)})</div></div><span class="sp"></span><div class="big-num" id="homecount">${total}</div></div>`
+    :`<div class="row"><div><div style="font-size:20px;font-weight:700">אין ערב פתוח</div><div class="sub">כדי להתחיל לקבל כניסות, פותחים ערב.</div></div><span class="sp"></span><a class="btn primary" href="#open">פתיחת ערב</a></div>`}
+  </div>
+  <div class="grid g2">
+    <a class="btn pay cash" href="#cashier" style="text-decoration:none">קופה<small>לקופאים בכניסה</small></a>
+    <a class="btn pay bit" href="#kiosk" style="text-decoration:none">עמדת רישום<small>לאייפד שעל הקיר</small></a>
+    ${ev?'<a class="btn" href="#live" style="min-height:64px;grid-column:1/-1;font-size:19px">לוח חי למנהל</a>':''}
+  <a class="btn" href="#close" style="text-decoration:none;min-height:64px">סגירת ערב</a>
+    <a class="btn" href="#report" style="text-decoration:none;min-height:64px">דוחות</a>
+  </div>
+  <div class="row" style="margin-top:14px"><a class="btn sm ghost" href="#settings">הגדרות</a><span class="sp"></span><span class="sub">מכשיר ${DEV.id}${(IS_GAS||SERVER)?'':' · מצב הדגמה מקומי'}</span></div>
+  ${ev?`<div class="card" style="margin-top:14px"><div class="row"><div><b>רישום מהטלפון</b><div class="sub">לשלט בכניסה: סורקים, נרשמים בטלפון, מקבלים מספר ואומרים אותו בקופה.</div></div><span class="sp"></span><div class="qr" id="qr"></div></div><div class="sub" style="margin-top:8px;direction:ltr;text-align:left;word-break:break-all">${esc(APP_URL)}#join</div></div>`:''}
+  </div>`;
+  if(ev)drawQR('qr',APP_URL+'#join',120);
+  liveFn=()=>{const n=$('#homecount');if(n)n.textContent=live().reduce((a,e)=>a+e.count,0)};
+}
+function drawQR(id,text,size){try{new QRCode(document.getElementById(id),{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}catch(e){document.getElementById(id).textContent=''}}
+
+/* ============ פתיחת ערב ============ */
+async function OpenEvent(){
+  if(!(await needPin())){location.hash='home';return}
+  if(S.event){$('#app').innerHTML=`<div class="wrap">${header('פתיחת ערב')}<div class="card">כבר יש ערב פתוח (${esc(S.event.date)}). כדי לפתוח ערב חדש, סוגרים קודם את הנוכחי.</div></div>`;return}
+  const st=S.settings;
+  $('#app').innerHTML=`<div class="wrap">${header('פתיחת ערב')}
+  <div class="card">
+    <div class="grid g2">
+      <div><label class="f">תאריך</label><input class="t" id="o_date" type="date" value="${todayISO()}"></div>
+      <div><label class="f">מחיר כניסה הערב (₪)</label><input class="t" id="o_price" type="number" inputmode="numeric" value="${st.defaultPrice}"></div>
+      <div><label class="f">רב שיעור ראשון</label><input class="t" id="o_r1" placeholder="שם הרב"></div>
+      <div><label class="f">שעה</label><input class="t" id="o_t1" type="time" value="${st.t1}"></div>
+      <div><label class="f">רב שיעור שני</label><input class="t" id="o_r2" placeholder="שם הרב"></div>
+      <div><label class="f">שעה</label><input class="t" id="o_t2" type="time" value="${st.t2}"></div>
+    </div>
+    <button class="btn primary" id="o_go" style="width:100%;margin-top:18px">פתיחת הקופה</button>
+  </div></div>`;
+  $('#o_go').onclick=async()=>{
+    const ev={id:uid(),date:$('#o_date').value,price:Number($('#o_price').value)||0,rabbi1:$('#o_r1').value.trim(),rabbi2:$('#o_r2').value.trim(),t1:$('#o_t1').value,t2:$('#o_t2').value,status:'open',openedTs:Date.now(),costs:Object.assign({},st.costs),close:{}};
+    try{S.event=await api('openEvent',S.pin,ev);S.entries=[];toast('הערב נפתח');location.hash='home'}catch(e){alert(e.message)}
+  };
+}
+
+/* ============ קופה ============ */
+function noEvent(title){$('#app').innerHTML=`<div class="wrap">${header(title)}<div class="card"><b>אין ערב פתוח.</b><div class="sub">המסך יתעדכן לבד ברגע שמנהל יפתח ערב.</div><a class="btn primary" style="margin-top:12px" href="#open">פתיחת ערב</a></div></div>`;liveFn=()=>{if(S.event)route()}}
+
+function Cashier(){
+  if(!S.event)return noEvent('קופה');
+  if(!DEV.side)return pickSide();
+  keepAwake();
+  const side=DEV.side;
+  const otherLbl=side==='m'?'בחורה בקופת הגברים':'בחור בקופת הנשים';
+  const otherBanner=side==='m'?'הכניסה הבאה: בחורה · תיספר בנשים':'הכניסה הבאה: בחור · ייספר בגברים';
+  $('#app').innerHTML=`<div class="wrap cashier" id="cw">${header('קופה')}
+  <div class="scroll">
+  <div class="card" style="margin-bottom:12px">
+    <div class="row"><div><div class="sub">עמדת ${side==='m'?'גברים':'נשים'} · כניסה ${nis(S.event.price)} <button class="btn sm ghost" id="c_side" style="display:inline-flex;min-height:28px;padding:0 6px">החלפת עמדה</button></div>
+      <div class="stats" id="c_stats"></div></div><span class="sp"></span><div style="text-align:center"><div class="big-num" id="c_total">0</div><div class="sub">נכנסו הערב</div></div></div>
+  </div>
+  <div class="row" style="margin:4px 0 10px"><h2 class="sec" style="margin:0">בקשות תשלום פתוחות <span class="tag amber" id="c_pcount"></span></h2><span class="sp"></span><button class="btn sm primary" id="c_keypad">הקלדת מספר</button></div>
+  <div class="card" id="c_pending"></div>
+  </div>
+  <div class="paybar">
+    <div class="osbanner hide" id="c_osb">${otherBanner}</div>
+    <div class="grid g4">
+      <button class="btn pay cash" data-pay="cash">מזומן<small>${nis(S.event.price)}</small></button>
+      <button class="btn pay bit" data-pay="bit">ביט<small>${nis(S.event.price)}</small></button>
+      <button class="btn pay credit" data-pay="credit">אשראי<small>${nis(S.event.price)}</small></button>
+      <button class="btn pay free" data-pay="free">חינם<small>₪0</small></button>
+    </div>
+    <div class="grid g3" style="margin-top:8px">
+      <button class="btn sm" id="c_other">${otherLbl}</button>
+      <button class="btn sm" id="c_group">+ קבוצה</button>
+      <button class="btn sm" id="c_undo">ביטול אחרון</button>
+    </div>
+    <div class="sub" style="text-align:center;margin-top:6px">לחיצה ארוכה על אמצעי תשלום פותחת רישום של קבוצה</div>
+  </div>
+  </div>`;
+  const ot=$('#c_other');
+  const paintOther=()=>{ot.classList.toggle('toggle-on',S.otherSide);$('#cw').classList.toggle('otherside',S.otherSide);$('#c_osb').classList.toggle('hide',!S.otherSide)};
+  ot.onclick=()=>{S.otherSide=!S.otherSide;paintOther()};paintOther();
+  window.paintOther=paintOther;
+  $('#c_side').onclick=()=>{DEV.side='';save('tk_device',DEV);Cashier()};
+  document.querySelectorAll('[data-pay]').forEach(b=>bindPress(b,()=>addReturning(b.dataset.pay,1),()=>quickGroup(b.dataset.pay)));
+  $('#c_group').onclick=()=>groupSheet('cash');
+  $('#c_keypad').onclick=keypadSheet;
+  $('#c_undo').onclick=()=>{const id=S.undo.pop();if(!id){toast('אין מה לבטל');return}voidEntry(id)};
+  liveFn=()=>{
+    const L=live();const sum=f=>L.filter(f).reduce((a,e)=>a+e.count,0);
+    $('#c_total').textContent=sum(()=>true);
+    $('#c_stats').innerHTML=`<span>גברים <b>${sum(e=>e.gender==='m')}</b></span><span>נשים <b>${sum(e=>e.gender==='f')}</b></span><span>חדשים <b>${sum(e=>e.kind==='new')}</b></span><span>בעמדה שלי <b>${sum(e=>e.device===DEV.id)}</b></span>`;
+    const P=L.filter(e=>e.payMethod==='pending').sort((a,b)=>b.ts-a.ts);
+    $('#c_pcount').textContent=P.length||'';
+    $('#c_pending').innerHTML=P.length?`<div class="grid g4">${P.map(e=>{const mins=Math.floor((Date.now()-e.ts)/6e4);const old=mins>=10;
+      return `<button class="btn ${old?'old':''}" data-paid="${esc(e.id)}" style="flex-direction:column;min-height:84px;gap:0"><span class="code" style="font-size:30px">${esc(e.code)}</span><span class="sub">${e.gender==='m'?'בחור':'בחורה'} · ${PAY[e.payIntent]||''}</span>${old?`<span class="tag red" style="margin-top:4px">ממתין ${mins} דק׳</span>`:''}</button>`}).join('')}</div>`:'<div class="sub">אין כרגע בקשות פתוחות.</div>';
+    document.querySelectorAll('[data-paid]').forEach(b=>b.onclick=()=>paySheet(b.dataset.paid));
+  };
+  liveFn();
+}
+function bindPress(el,onTap,onLong){
+  let t=null,long=false;
+  el.addEventListener('pointerdown',()=>{long=false;clearTimeout(t);t=setTimeout(()=>{long=true;try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}onLong()},450)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(t)));
+  el.addEventListener('click',e=>{if(long){e.preventDefault();long=false;return}onTap()});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function quickGroup(pay){
+  const w=document.createElement('div');w.className='quickwrap';
+  w.innerHTML=`<div class="quick"><div class="row"><b>כמה אנשים משלמים ב${PAY[pay]}?</b><span class="sp"></span><button class="btn sm ghost" data-x>סגירה</button></div><div class="qb">${[2,3,4,5,6].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><button class="btn sm" data-more style="width:100%;margin-top:8px">יותר, או סכום אחר</button></div>`;
+  document.body.appendChild(w);
+  w.onclick=e=>{
+    if(e.target===w||e.target.closest('[data-x]'))return w.remove();
+    if(e.target.closest('[data-more]')){w.remove();return groupSheet(pay)}
+    const b=e.target.closest('[data-n]');if(b){w.remove();addReturning(pay,Number(b.dataset.n))}
+  };
+}
+function voidEntry(id){S.undo=S.undo.filter(x=>x!==id);enqueue({t:'patch',id,p:{voided:true,updatedTs:Date.now()}});toast('הכניסה בוטלה')}
+function keypadSheet(){
+  let v='';const ov=document.createElement('div');ov.className='overlay';
+  const draw=(msg)=>{ov.innerHTML=`<div class="sheet"><h2>מה המספר?</h2><div class="kdisp" id="kd">${v||'&nbsp;'}</div><div class="sub" style="text-align:center;min-height:20px;color:var(--red)">${msg||''}</div>
+    <div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-d="${n}">${n}</button>`).join('')}<button data-c>נקה</button><button data-d="0">0</button><button data-b>⌫</button></div>
+    <button class="btn ghost" data-x style="width:100%;margin-top:10px">סגירה</button></div>`};
+  draw();document.body.appendChild(ov);
+  ov.onclick=e=>{
+    if(e.target===ov||e.target.closest('[data-x]'))return ov.remove();
+    const d=e.target.closest('[data-d]');
+    if(e.target.closest('[data-c]')){v='';return draw()}
+    if(e.target.closest('[data-b]')){v=v.slice(0,-1);return draw()}
+    if(!d)return;v=(v+d.dataset.d).slice(0,3);draw();
+    if(v.length===3){const hit=live().find(x=>x.payMethod==='pending'&&String(x.code)===v);
+      if(hit){ov.remove();paySheet(hit.id)}else{const code=v;v='';draw(`אין בקשה פתוחה עם המספר ${code}`);const k=$('#kd');k.classList.add('shake')}}
+  };
+}
+function pickSide(){
+  $('#app').innerHTML=`<div class="wrap">${header('קופה')}<div class="card"><h2 style="margin-top:0">באיזו עמדה המכשיר הזה?</h2><div class="sub">נבחר פעם אחת, והפילוח לגברים ונשים נעשה לבד.</div>
+  <div class="grid g2" style="margin-top:14px"><button class="btn pay bit" data-s="m">עמדת גברים</button><button class="btn pay credit" data-s="f">עמדת נשים</button></div></div></div>`;
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{DEV.side=b.dataset.s;save('tk_device',DEV);Cashier()});
+}
+function makeEntry(o){
+  return Object.assign({id:uid(),eventId:S.event.id,ts:Date.now(),device:DEV.id,station:DEV.side||'kiosk',count:1,kind:'returning',source:'',rabbi:'',region:'',age:'',yeshiva:'',payIntent:'',payMethod:'',amount:0,paidTs:0,code:'',voided:false,updatedTs:Date.now()},o);
+}
+function addReturning(pay,count,amount){
+  const g=S.otherSide?(DEV.side==='m'?'f':'m'):DEV.side;
+  const e=makeEntry({gender:g,count,payMethod:pay,amount:amount!=null?amount:(pay==='free'?0:S.event.price*count),paidTs:Date.now()});
+  S.otherSide=false;if(window.paintOther&&$('#cw'))window.paintOther();
+  S.undo.push(e.id);enqueue({t:'add',e});feedback();
+  toast(`נרשם: ${count>1?count+' אנשים · ':''}${PAY[pay]}${g!==DEV.side?(g==='f'?' · נספרה בנשים':' · נספר בגברים'):''}`,'בטל',()=>voidEntry(e.id));
+}
+function groupSheet(initPay){
+  const price=S.event.price;let n=2,pay=initPay||'cash',g=DEV.side,custom=null;
+  const ov=document.createElement('div');ov.className='overlay';document.body.appendChild(ov);
+  const draw=()=>{const amt=custom!=null?custom:(pay==='free'?0:n*price);
+    ov.innerHTML=`<div class="sheet"><h2>תשלום קבוצתי</h2>
+    <div class="row"><button class="btn" data-a="minus" style="width:56px">−</button><div style="font-size:34px;font-weight:700;min-width:60px;text-align:center">${n}</div><button class="btn" data-a="plus" style="width:56px">+</button><span class="sub">אנשים</span></div>
+    <label class="f">מאיזה צד</label><div class="chips"><button class="chip ${g==='m'?'on':''}" data-g="m">גברים</button><button class="chip ${g==='f'?'on':''}" data-g="f">נשים</button></div>
+    <label class="f">איך שילמו</label><div class="chips">${['cash','bit','credit','free'].map(p=>`<button class="chip ${pay===p?'on':''}" data-p="${p}">${PAY[p]}</button>`).join('')}</div>
+    <label class="f">סכום (אפשר לתקן אם יש הנחה)</label><input class="t" id="g_amt" type="number" inputmode="numeric" value="${amt}">
+    <div class="grid g2" style="margin-top:14px"><button class="btn ghost" data-a="cancel">ביטול</button><button class="btn primary" data-a="ok">רישום הקבוצה</button></div></div>`;
+    ov.querySelector('#g_amt').oninput=e=>{custom=Number(e.target.value)};
+  };
+  draw();
+  ov.onclick=e=>{
+    if(e.target===ov)return ov.remove();
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.a==='minus'){n=Math.max(2,n-1);custom=null;draw()}
+    else if(b.dataset.a==='plus'){n++;custom=null;draw()}
+    else if(b.dataset.g){g=b.dataset.g;draw()}
+    else if(b.dataset.p){pay=b.dataset.p;custom=null;draw()}
+    else if(b.dataset.a==='cancel')ov.remove();
+    else if(b.dataset.a==='ok'){const amt=Number(ov.querySelector('#g_amt').value)||0;S.otherSide=(g!==DEV.side);ov.remove();addReturning(pay,n,amt)}
+  };
+}
+function paySheet(id){
+  const e=live().find(x=>x.id===id);if(!e)return;
+  const ov=document.createElement('div');ov.className='overlay';
+  ov.innerHTML=`<div class="sheet"><div class="row"><div><div class="sub">בקשת תשלום</div><div class="code" style="font-size:44px">${esc(e.code)}</div></div><span class="sp"></span>
+  <div style="text-align:left"><div>${e.gender==='m'?'בחור':'בחורה'} · ${iso(esc(e.age||''))}</div><div class="sub">ביקש לשלם ב${PAY[e.payIntent]||'—'} · ${hm(e.ts)}</div></div></div>
+  <div style="font-size:22px;font-weight:700;margin:14px 0 10px">לתשלום: ${nis(S.event.price)}</div>
+  <div class="grid g2">${['cash','bit','credit','free'].map(p=>`<button class="btn pay ${p}" data-p="${p}" style="${p===e.payIntent?'outline:3px solid var(--brand)':''}">${PAY[p]}<small>${p==='free'?'₪0':'שולם'}</small></button>`).join('')}</div>
+  <div class="grid g2" style="margin-top:12px"><button class="btn danger" data-v>ביטול הבקשה (לא נכנס)</button><button class="btn ghost" data-x>סגירה</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.onclick=ev=>{
+    if(ev.target===ov||ev.target.closest('[data-x]'))return ov.remove();
+    if(ev.target.closest('[data-v]')){enqueue({t:'patch',id,p:{voided:true,updatedTs:Date.now()}});ov.remove();toast(`בקשה ${e.code} בוטלה`);return}
+    const b=ev.target.closest('[data-p]');if(!b)return;
+    const p=b.dataset.p;enqueue({t:'patch',id,p:{payMethod:p,amount:p==='free'?0:S.event.price,paidTs:Date.now(),paidBy:DEV.id,updatedTs:Date.now()}});
+    ov.remove();feedback();toast(`מספר ${e.code} שולם ב${PAY[p]}`);
+  };
+}
+
+/* ============ עמדת רישום (אייפד) ============ */
+const SRC_IC={wa_status:['#e3f4e8','#1f7a45','<circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="3"/>'],
+  wa_group:['#e3f4e8','#1f7a45','<path d="M4 5h16v10H9l-5 4z"/>'],
+  friend:['#fdf0dc','#9a5b08','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M14.5 19c.2-2 1.6-3.5 3.5-3.5s3 1.5 3 3.5"/>'],
+  facebook:['#e4edf9','#2459a6','<path d="M7 11v8H4v-8zM7 11l4-7c1.5 0 2 1 2 2v4h5c1 0 2 1 1.7 2l-1.4 6c-.2.8-.9 1-1.6 1H7"/>'],
+  instagram:['#fbe7ef','#a3305f','<rect x="4" y="6" width="16" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/>'],
+  tiktok:['#ececec','#222','<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'],
+  rabbi:['#efe9f7','#47306e','<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>'],
+  other:['#f0eee8','#4a463e','<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>']};
+function srcIcon(k){const c=SRC_IC[k]||SRC_IC.other;return `<span class="ic" style="background:${c[0]};color:${c[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${c[2]}</svg></span>`}
+const ynorm=s=>String(s||'').replace(/ישיבת|ישיבה|ההסדר|הסדר/g,'').replace(/["'״׳()\-–.]/g,' ').replace(/יי/g,'י').replace(/וו/g,'ו').replace(/\s+/g,' ').trim();
+function ymatch(name,q){const t=ynorm(q).split(' ').filter(Boolean);const n=ynorm(name);return t.every(x=>n.includes(x))}
+function showIdle(sec){let b=$('#idlebar');if(!b){b=document.createElement('div');b.id='idlebar';b.className='idle';document.body.appendChild(b)}
+  b.style.transition='none';b.style.width='100%';void b.offsetWidth;b.style.transition=`width ${sec}s linear`;b.style.width='0%'}
+function hideIdle(){const b=$('#idlebar');if(b)b.remove()}
+let K={},kIdle;
+let PHONE=false;
+function Kiosk(phone){
+  PHONE=!!phone;if(!PHONE)keepAwake();
+  if(!S.event)return PHONE?phoneWait():noEvent('עמדת רישום');
+  K={step:0,data:{}};
+  const mine=load('tk_mycode',null);
+  if(PHONE&&mine&&mine.eventId===S.event.id&&mine.code){K={done:true,code:mine.code,data:{gender:mine.gender,payIntent:mine.payIntent}}}
+  drawKiosk();
+  liveFn=()=>{if(PHONE&&K.done){const e=S.myStatus||merged().find(x=>x.code===K.code&&x.eventId===S.event.id);const st=$('#k_status');if(st&&e&&e.payMethod&&e.payMethod!=='pending'&&!e.voided)st.innerHTML='<span class="tag green" style="font-size:18px;padding:6px 14px">התשלום נקלט. ערב טוב!</span>'}};
+}
+function phoneWait(){$('#app').innerHTML=`<div class="kiosk"><div class="kbody"><h1>טועמיה</h1><p class="lead">הרישום ייפתח כשהערב יתחיל.</p></div></div>`;liveFn=()=>{if(S.event)route()}}
+function kSteps(){const s=['gender','source','region','age'];if(K.data.gender==='m')s.push('yeshiva');s.push('pay');return s}
+function kReset(){clearTimeout(kIdle);hideIdle();if(PHONE)save('tk_mycode',null);K={step:0,data:{}};drawKiosk()}
+function kArm(sec){clearTimeout(kIdle);if(PHONE){hideIdle();return}showIdle(sec);kIdle=setTimeout(kReset,sec*1000)}
+function drawKiosk(){
+  const steps=kSteps(),cur=K.done?'done':steps[K.step];const d=K.data;
+  const m=d.gender!=='f';
+  const prog=K.step>0&&cur!=='done'?`<div class="kprog">${steps.map((_,i)=>`<i class="${i<=K.step?'on':''}"></i>`).join('')}</div>`:'';
+  let body='';
+  if(!PHONE&&!K.done&&!K.started&&K.step===0){
+    clearTimeout(kIdle);hideIdle();
+    $('#app').innerHTML=`<div class="kiosk"><div class="kbody"><div class="kstart" data-k="start"><div class="sub" style="font-size:20px">פעם ראשונה בטועמיה?</div><div class="big">ברוכים הבאים!</div><div class="tap">לחצו כאן להירשם</div><div class="sub" style="font-size:18px">פחות מחצי דקה · בלי שם ובלי טלפון</div></div></div></div>`;
+    $('.kiosk').onclick=kClick;return;
+  }
+  if(cur==='gender'){
+    body=`<h1>ברוכים הבאים לטועמיה!</h1><p class="lead">פעם ראשונה פה? כמה שאלות קצרות, פחות מחצי דקה. בלי שם ובלי טלפון.</p>
+    <div class="kgrid"><button class="kopt" data-k="gender" data-v="m" style="min-height:120px;font-size:26px">אני בחור</button><button class="kopt" data-k="gender" data-v="f" style="min-height:120px;font-size:26px">אני בחורה</button></div>`;
+  }else if(cur==='source'){
+    if(K.rabbiPick){
+      body=`<h1>של איזה רב?</h1><p class="lead">&nbsp;</p><div class="kgrid">${[S.event.rabbi1,S.event.rabbi2].filter(Boolean).map(r=>`<button class="kopt wide" data-k="rabbi" data-v="${esc(r)}">${esc(r)}</button>`).join('')}<button class="kopt wide" data-k="rabbi" data-v="">${m?'לא בטוח':'לא בטוחה'}</button></div>`;
+    }else body=`<h1>איך ${m?'הגעת':'הגעת'} לטועמיה?</h1><p class="lead">מה הביא אותך לפה הערב</p>
+    <div class="kgrid">${SOURCES.map(s=>`<button class="kopt src" data-k="source" data-v="${s[0]}">${srcIcon(s[0])}<span>${s[0]==='rabbi'?(m?'תלמיד של הרב המרצה':'תלמידה של הרב המרצה'):s[1]}</span></button>`).join('')}</div>`;
+  }else if(cur==='region'){
+    body=`<h1>מאיפה ${m?'באת':'באת'}?</h1><p class="lead">&nbsp;</p><div class="kgrid">${REGIONS.map(r=>`<button class="kopt wide" data-k="region" data-v="${r[0]}" style="min-height:96px;font-size:26px">${m?'באתי':'באתי'} מה${r[1]}</button>`).join('')}</div>`;
+  }else if(cur==='age'){
+    body=`<h1>${m?'בן כמה אתה?':'בת כמה את?'}</h1><p class="lead">&nbsp;</p><div class="kgrid">${AGES.map(a=>`<button class="kopt" data-k="age" data-v="${a}" style="min-height:90px;font-size:26px">${iso(a)}</button>`).join('')}</div>`;
+  }else if(cur==='yeshiva'){
+    if(K.other){
+      body=`<h1>איזו ישיבה?</h1><p class="lead">כתוב את השם</p><input class="t" id="k_oth" style="font-size:22px;min-height:60px" placeholder="שם הישיבה"><div class="kgrid" style="margin-top:14px"><button class="kopt wide" data-k="yOther">המשך</button></div>`;
+    }else{
+      const list=S.settings.yeshivot.split('\n').map(s=>s.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'he'));
+      const yc=load('tk_ycount',{});const top=Object.entries(yc).filter(([k])=>list.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+      body=`<h1>באיזו ישיבה אתה לומד?</h1><p class="lead" style="margin-bottom:10px">אפשר להתחיל להקליד</p>
+      <input class="t" id="k_q" style="font-size:20px;min-height:56px;margin-bottom:10px" placeholder="חיפוש ישיבה">
+      <div class="kgrid" style="margin-bottom:10px">${Y_SPECIAL.map(y=>`<button class="kopt" data-k="yeshiva" data-v="${y}" style="min-height:58px;font-size:18px">${y}</button>`).join('')}<button class="kopt" data-k="yeshiva" data-v="${Y_NONE}" style="min-height:58px;font-size:18px">${Y_NONE}</button><button class="kopt" data-k="yOtherOpen" style="min-height:58px;font-size:18px">אחר</button></div>
+      ${top.length?`<div class="ysec" id="k_tops">הכי נבחרות</div><div class="ylist" id="k_top" style="max-height:none;margin-bottom:8px">${top.map(y=>`<button class="kopt" data-k="yeshiva" data-v="${esc(y)}">${esc(y)}</button>`).join('')}</div><div class="ysec">כל הישיבות</div>`:''}
+      <div class="ylist" id="k_yl">${list.filter(y=>!top.includes(y)).map(y=>`<button class="kopt" data-k="yeshiva" data-v="${esc(y)}">${esc(y)}</button>`).join('')}</div>
+      <div class="sub hide" id="k_none" style="margin-top:8px">לא מצאנו. אפשר ללחוץ "אחר" ולכתוב את השם.</div>`;
+    }
+  }else if(cur==='pay'){
+    body=`<h1>איך ${m?'תרצה':'תרצי'} לשלם?</h1><p class="lead">הכניסה הערב ${nis(S.event.price)}. משלמים לקופאית לפי הקוד שיופיע.</p>
+    <div class="kgrid"><button class="kopt wide" data-k="pay" data-v="cash" style="min-height:90px;font-size:26px">מזומן</button><button class="kopt" data-k="pay" data-v="bit" style="min-height:90px;font-size:26px">ביט</button><button class="kopt" data-k="pay" data-v="credit" style="min-height:90px;font-size:26px">אשראי</button></div>`;
+  }else if(cur==='done'){
+    body=`<div class="done"><div style="font-size:24px;color:var(--muted)">תודה, ${m?'נרשמת':'נרשמת'}!</div><div class="codebig">${esc(K.code)}</div>
+    <div style="font-size:22px">${m?'גש':'גשי'} לקופה, ${m?'תגיד':'תגידי'} את המספר ${m?'ותשלם':'ותשלמי'} ב${PAY[d.payIntent]||'קופה'}</div>
+    ${PHONE?`<div class="sub" style="margin-top:8px">המספר נשמר בטלפון. אפשר גם לצלם את המסך.</div><div id="k_status" style="margin-top:14px"></div>`:''}
+    ${d.payIntent==='bit'&&S.settings.bitLink?`<div style="margin-top:14px"><div class="qr" id="bitqr"></div><div class="sub">אפשר גם לסרוק ולשלם בביט, ואז להראות לקופאית</div></div>`:''}
+    <button class="btn" data-k="restart" style="margin:22px auto 0;width:220px">${PHONE?'רישום של אדם נוסף':'סיום'}</button></div>`;
+  }
+  $('#app').innerHTML=`<div class="kiosk"><div class="kbody">${prog}${body}
+  ${cur!=='done'?`<div class="kfoot">${K.step>0||K.rabbiPick||K.other?'<button class="btn sm" data-k="back">→ חזרה</button>':'<span></span>'}<span>הרישום אנונימי · טועמיה</span><a href="#home" class="sub" style="text-decoration:none;opacity:.35">·</a></div>`:''}</div></div>`;
+  if(cur==='done'){if(d.payIntent==='bit'&&S.settings.bitLink)drawQR('bitqr',S.settings.bitLink,170);kArm(10)}else if(K.step>0)kArm(30);else clearTimeout(kIdle);
+  const q=$('#k_q');if(q)q.oninput=()=>{const v=q.value.trim();let shown=0;
+    document.querySelectorAll('#k_yl .kopt,#k_top .kopt').forEach(b=>{const ok=!v||ymatch(b.dataset.v,v);b.classList.toggle('hide',!ok);if(ok)shown++});
+    const ts=$('#k_tops');if(ts)ts.classList.toggle('hide',!!v);const nn=$('#k_none');if(nn)nn.classList.toggle('hide',shown>0);kArm(30)};
+  $('.kiosk').onclick=kClick;
+}
+function kClick(e){
+  const b=e.target.closest('[data-k]');if(!b)return;
+  const k=b.dataset.k,v=b.dataset.v;
+  if(k==='start'){K.started=true;return drawKiosk()}
+  if(k==='restart')return kReset();
+  if(k==='back'){if(K.rabbiPick)K.rabbiPick=false;else if(K.other)K.other=false;else K.step=Math.max(0,K.step-1);return drawKiosk()}
+  if(k==='yOtherOpen'){K.other=true;return drawKiosk()}
+  if(k==='yOther'){const t=($('#k_oth').value||'').trim();if(!t){$('#k_oth').focus();return}K.data.yeshiva='אחר: '+t;K.other=false;K.step++;return drawKiosk()}
+  if(k==='gender'){K.data={gender:v};K.step=1;return drawKiosk()}
+  if(k==='source'){K.data.source=v;K.data.rabbi='';if(v==='rabbi'&&(S.event.rabbi1||S.event.rabbi2)){K.rabbiPick=true;return drawKiosk()}K.step++;return drawKiosk()}
+  if(k==='rabbi'){K.data.rabbi=v;K.rabbiPick=false;K.step++;return drawKiosk()}
+  if(k==='yeshiva'&&v){const yc=load('tk_ycount',{});yc[v]=(yc[v]||0)+1;save('tk_ycount',yc)}
+  if(k==='region'||k==='age'||k==='yeshiva'){K.data[k]=v;K.step++;return drawKiosk()}
+  if(k==='pay'){
+    K.data.payIntent=v;
+    const used=new Set(live().filter(x=>x.payMethod==='pending').map(x=>x.code));
+    let code;do{code=String(100+Math.floor(Math.random()*900))}while(used.has(code));
+    K.code=code;
+    const en=makeEntry({station:'kiosk',device:DEV.id,kind:'new',gender:K.data.gender,source:K.data.source,rabbi:K.data.rabbi||'',region:K.data.region,age:K.data.age,yeshiva:K.data.yeshiva||'',payIntent:v,payMethod:'pending',amount:S.event.price,code});
+    enqueue({t:'add',e:en});
+    K.done=true;if(PHONE)save('tk_mycode',{eventId:S.event.id,id:en.id,code,gender:K.data.gender,payIntent:v});S.myStatus=null;
+    return drawKiosk();
+  }
+}
+
+/* ============ לוח חי למנהל ============ */
+async function Live(){
+  if(!(await needPin())){location.hash='home';return}
+  if(!S.event)return noEvent('לוח חי');
+  keepAwake();
+  $('#app').innerHTML=`<div class="wrap">${header('לוח חי · '+esc(S.event.date))}
+  <div class="grid g4" id="lv_m"></div>
+  <h2 class="sec">קצב כניסות (כל עמודה = 10 דקות)</h2><div class="card"><div class="lvbars" id="lv_bars"></div><div class="sub" id="lv_rate" style="margin-top:10px"></div></div>
+  <h2 class="sec">כסף צפוי עד עכשיו</h2><div class="grid g3" id="lv_money"></div>
+  <h2 class="sec">בקשות תשלום פתוחות</h2><div class="card" id="lv_p"></div></div>`;
+  liveFn=()=>{
+    const L=live();const sum=(f,k='count')=>L.filter(f).reduce((a,e)=>a+(Number(e[k])||0),0);
+    const P=L.filter(e=>e.payMethod==='pending').sort((a,b)=>a.ts-b.ts);
+    const now=Date.now();const last10=sum(e=>now-e.ts<6e5);
+    $('#lv_m').innerHTML=[['נכנסו',sum(()=>true)],['גברים / נשים',`${sum(e=>e.gender==='m')} / ${sum(e=>e.gender==='f')}`],['חדשים',sum(e=>e.kind==='new')],['בקשות פתוחות',P.length]].map(x=>`<div class="metric"><div class="k">${x[0]}</div><div class="kv">${x[1]}</div></div>`).join('');
+    const start=Math.min(now,...L.map(e=>e.ts));const B=[];
+    for(let t=Math.floor(start/6e5)*6e5;t<=now;t+=6e5)B.push({t,n:0});
+    L.forEach(e=>{const i=Math.floor((e.ts-B[0].t)/6e5);if(B[i])B[i].n+=e.count});
+    const show=B.slice(-12);const mx=Math.max(1,...show.map(b=>b.n));
+    $('#lv_bars').innerHTML=show.map(b=>`<div><span>${b.n||''}</span><i style="height:${b.n/mx*100}%"></i><span>${hm(b.t)}</span></div>`).join('');
+    $('#lv_rate').textContent=`ב-10 הדקות האחרונות נכנסו ${last10}.`;
+    $('#lv_money').innerHTML=['cash','bit','credit'].map(m=>`<div class="metric"><div class="k">${PAY[m]}</div><div class="kv">${nis(sum(e=>e.payMethod===m,'amount'))}</div></div>`).join('');
+    $('#lv_p').innerHTML=P.length?P.map(e=>{const mins=Math.floor((now-e.ts)/6e4);return `<div class="list-row"><div class="code">${esc(e.code)}</div><div>${e.gender==='m'?'בחור':'בחורה'} · ${PAY[e.payIntent]||''}</div><span class="sp"></span><span class="tag ${mins>=10?'red':'amber'}">${mins} דק׳</span></div>`}).join(''):'<div class="sub">אין בקשות פתוחות.</div>';
+  };
+  liveFn();
+}
+/* ============ סגירת ערב ============ */
+function calc(entries,ev){
+  const L=entries.filter(e=>!e.voided);const sum=(f,k='count')=>L.filter(f).reduce((a,e)=>a+(Number(e[k])||0),0);
+  const r={total:sum(()=>true),men:sum(e=>e.gender==='m'),women:sum(e=>e.gender==='f'),neu:sum(e=>e.kind==='new'),ret:sum(e=>e.kind!=='new'),
+    newMen:sum(e=>e.kind==='new'&&e.gender==='m'),newWomen:sum(e=>e.kind==='new'&&e.gender==='f'),
+    exp:{cash:sum(e=>e.payMethod==='cash','amount'),bit:sum(e=>e.payMethod==='bit','amount'),credit:sum(e=>e.payMethod==='credit','amount')},
+    cnt:{cash:sum(e=>e.payMethod==='cash'),bit:sum(e=>e.payMethod==='bit'),credit:sum(e=>e.payMethod==='credit'),free:sum(e=>e.payMethod==='free'),pending:sum(e=>e.payMethod==='pending')},
+    pending:L.filter(e=>e.payMethod==='pending')};
+  r.revenue=r.exp.cash+r.exp.bit+r.exp.credit;
+  const t2m=t=>{const[a,b]=(t||'0:0').split(':').map(Number);return a*60+b};
+  const b1=t2m(ev&&ev.t1||'21:15'),b2=t2m(ev&&ev.t2||'22:15');
+  r.time={before:{m:0,f:0},first:{m:0,f:0},second:{m:0,f:0}};
+  L.forEach(e=>{const d=new Date(e.ts);const mm=d.getHours()*60+d.getMinutes();const k=mm<b1?'before':mm<b2?'first':'second';r.time[k][e.gender==='f'?'f':'m']+=e.count});
+  r.costs=ev&&ev.costs?Object.values(ev.costs).reduce((a,c)=>a+(Number(c)||0),0):0;
+  return r;
+}
+async function Close(){
+  if(!(await needPin())){location.hash='home';return}
+  if(!S.event)return noEvent('סגירת ערב');
+  const ev=S.event;const c=ev.close||{};
+  $('#app').innerHTML=`<div class="wrap">${header('סגירת ערב · '+esc(ev.date))}
+  <div class="grid g4" id="cl_metrics"></div>
+  <h2 class="sec">התאמת קופה</h2>
+  <div class="card"><table class="tb"><thead><tr><th>אמצעי</th><th>כניסות</th><th>צפוי לפי המערכת</th><th>בפועל</th><th>הפרש</th></tr></thead><tbody id="cl_recon"></tbody></table>
+  <div class="grid g3 rs" style="margin-top:10px">
+    <div><label class="f">מזומן שנספר בקופה</label><input class="t" id="cl_cash" type="number" inputmode="numeric" value="${c.cash??''}"></div>
+    <div><label class="f">סה״כ שנכנס בביט</label><input class="t" id="cl_bit" type="number" inputmode="numeric" value="${c.bit??''}"></div>
+    <div><label class="f">סה״כ סליקות בטרנזילה</label><input class="t" id="cl_credit" type="number" inputmode="numeric" value="${c.credit??''}"></div>
+  </div><div id="cl_pend" style="margin-top:10px"></div></div>
+  <h2 class="sec">מתי הגיעו</h2><div class="card" id="cl_time"></div>
+  <h2 class="sec">עלויות הערב</h2>
+  <div class="card"><div class="grid g3 rs">${Object.keys(COST_LABELS).map(k=>`<div><label class="f">${COST_LABELS[k]}</label><input class="t cost" data-c="${k}" type="number" inputmode="numeric" value="${(ev.costs||{})[k]??0}"></div>`).join('')}</div>
+  <label class="f">הערות לערב</label><input class="t" id="cl_notes" value="${esc(c.notes||'')}"><div id="cl_net" style="margin-top:12px"></div></div>
+  <div class="grid g3" style="margin-top:16px"><button class="btn" id="cl_csv">ייצוא לאקסל (CSV)</button><button class="btn" id="cl_save">שמירה</button><button class="btn primary" id="cl_done">סגירת הערב</button></div>
+  </div>`;
+  const read=()=>{const costs={};document.querySelectorAll('.cost').forEach(i=>costs[i.dataset.c]=Number(i.value)||0);
+    const num=id=>{const v=$(id).value;return v===''?null:Number(v)};
+    return{costs,close:{cash:num('#cl_cash'),bit:num('#cl_bit'),credit:num('#cl_credit'),notes:$('#cl_notes').value}}};
+  liveFn=()=>{
+    const f=read();const r=calc(merged(),Object.assign({},ev,{costs:f.costs}));
+    $('#cl_metrics').innerHTML=[['נכנסו',r.total],['גברים / נשים',`${r.men} / ${r.women}`],['חדשים',`${r.neu} (${r.total?Math.round(r.neu/r.total*100):0}%)`],['הכנסות לפי המערכת',nis(r.revenue)]].map(x=>`<div class="metric"><div class="k">${x[0]}</div><div class="kv">${x[1]}</div></div>`).join('');
+    $('#cl_recon').innerHTML=['cash','bit','credit'].map(m=>{const a=f.close[m];const d=a==null?null:a-r.exp[m];
+      return `<tr><td>${PAY[m]}</td><td>${r.cnt[m]}</td><td>${nis(r.exp[m])}</td><td>${a==null?'—':nis(a)}</td><td>${d==null?'<span class="tag amber">להזין</span>':d===0?'<span class="tag green">תואם</span>':`<span class="tag red">${d>0?'עודף ':'חסר '}${nis(Math.abs(d))}</span>`}</td></tr>`}).join('')+`<tr><td>חינם</td><td>${r.cnt.free}</td><td>—</td><td>—</td><td></td></tr>`;
+    $('#cl_pend').innerHTML=r.pending.length?`<span class="tag red">${r.pending.length} נרשמו באייפד ועדיין לא סומן שהם שילמו</span> <span class="sub">קודים: ${r.pending.map(e=>esc(e.code)).join(', ')}</span>`:'<span class="tag green">כל מי שנרשם באייפד סומן כמשלם</span>';
+    const T=r.time;$('#cl_time').innerHTML=`<table class="tb"><thead><tr><th></th><th>גברים</th><th>נשים</th><th>סה״כ</th></tr></thead><tbody>
+      <tr><td>לפני ${esc(ev.t1)}</td><td>${T.before.m}</td><td>${T.before.f}</td><td>${T.before.m+T.before.f}</td></tr>
+      <tr><td>${esc(ev.t1)}–${esc(ev.t2)} (שיעור ראשון)</td><td>${T.first.m}</td><td>${T.first.f}</td><td>${T.first.m+T.first.f}</td></tr>
+      <tr><td>אחרי ${esc(ev.t2)} (שיעור שני)</td><td>${T.second.m}</td><td>${T.second.f}</td><td>${T.second.m+T.second.f}</td></tr></tbody></table>`;
+    const actualRev=['cash','bit','credit'].reduce((a,m)=>a+(f.close[m]??r.exp[m]),0);const net=r.costs-actualRev;
+    $('#cl_net').innerHTML=`<div class="row"><span>עלויות <b>${nis(r.costs)}</b></span><span>הכנסות <b>${nis(actualRev)}</b></span><span>עלות נטו <b>${nis(net)}</b></span><span>עלות נטו לאדם <b>${r.total?nis(net/r.total):'—'}</b></span></div>`;
+  };
+  liveFn();
+  $('#app').oninput=()=>{if(liveFn)liveFn()};
+  const persist=async(extra={})=>{const f=read();const p=Object.assign({costs:f.costs,close:f.close},extra);S.event=await api('updateEvent',S.pin,ev.id,p);Object.assign(ev,p)};
+  $('#cl_save').onclick=async()=>{try{await persist();toast('נשמר')}catch(e){alert(e.message)}};
+  $('#cl_csv').onclick=()=>downloadCSV(merged(),ev);
+  $('#cl_done').onclick=async()=>{
+    const r=calc(merged(),ev);
+    if(r.pending.length&&!await ask(`${r.pending.length} רישומים מהאייפד עדיין מסומנים "ממתין לתשלום". לסגור בכל זאת?`))return;
+    if(!await ask('לסגור את הערב? אחרי הסגירה הקופות ננעלות.'))return;
+    try{if(S.queue.length)await sync();await persist({status:'closed',closedTs:Date.now()});S.event=null;S.entries=[];toast('הערב נסגר');location.hash='report'}catch(e){alert(e.message)}
+  };
+}
+function downloadCSV(entries,ev){
+  const cols=[['ts','שעה'],['gender','מין'],['count','כמות'],['kind','סוג'],['payMethod','תשלום'],['amount','סכום'],['source','איך הגיע'],['rabbi','רב'],['region','אזור'],['age','גיל'],['yeshiva','ישיבה'],['station','עמדה'],['code','קוד'],['voided','בוטל']];
+  const val=(e,k)=>k==='ts'?new Date(e.ts).toLocaleString('he-IL'):k==='gender'?(e.gender==='m'?'גבר':'אישה'):k==='kind'?(e.kind==='new'?'חדש':'חוזר'):k==='payMethod'?PAY[e.payMethod]||'':k==='source'?(e.source?label(SOURCES,e.source):''):k==='region'?(e.region?label(REGIONS,e.region):''):k==='station'?({m:'קופת גברים',f:'קופת נשים',kiosk:'אייפד'}[e.station]||e.station):k==='voided'?(e.voided?'כן':''):e[k];
+  const rows=[cols.map(c=>c[1])].concat(entries.map(e=>cols.map(c=>val(e,c[0]))));
+  const csv='﻿'+rows.map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`טועמיה-${ev.date}.csv`;a.click();
+}
+
+/* ============ דוחות ============ */
+async function Report(){
+  if(!(await needPin())){location.hash='home';return}
+  const d=new Date();const ym=d.toISOString().slice(0,7);
+  $('#app').innerHTML=`<div class="wrap">${header('דוחות')}
+  <div class="card noprint"><div class="row"><div><label class="f">מתאריך</label><input class="t" id="r_from" type="date" value="${ym}-01"></div><div><label class="f">עד תאריך</label><input class="t" id="r_to" type="date" value="${todayISO()}"></div><span class="sp"></span><button class="btn primary" id="r_go">הצגה</button><button class="btn" onclick="window.print()">הדפסה</button></div></div>
+  <div id="r_out" style="margin-top:14px"></div></div>`;
+  const go=async()=>{
+    $('#r_out').innerHTML='<div class="sub">טוען…</div>';
+    try{const data=await api('getReport',S.pin,$('#r_from').value,$('#r_to').value);renderReport(data)}catch(e){$('#r_out').innerHTML=`<div class="card">${esc(e.message)}</div>`}
+  };
+  $('#r_go').onclick=go;go();
+}
+function bars(map,total,labeler){
+  const arr=Object.entries(map).sort((a,b)=>b[1]-a[1]);if(!arr.length)return '<div class="sub">אין נתונים עדיין.</div>';
+  const max=Math.max(...arr.map(x=>x[1]));
+  return arr.map(([k,v])=>`<div class="barrow"><div>${esc(labeler?labeler(k):k)}</div><div class="bartrack"><div class="bar" style="width:${max?v/max*100:0}%"></div></div><div>${v} <span class="sub">${total?Math.round(v/total*100):0}%</span></div></div>`).join('');
+}
+function renderReport({events,entries}){
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+  if(!events.length){$('#r_out').innerHTML='<div class="card">אין ערבים בטווח הזה.</div>';return}
+  const per=events.map(ev=>({ev,r:calc(entries.filter(e=>e.eventId===ev.id),ev)}));
+  const T=per.reduce((a,{ev,r})=>{a.total+=r.total;a.men+=r.men;a.women+=r.women;a.neu+=r.neu;a.rev+=r.revenue;a.costs+=r.costs;return a},{total:0,men:0,women:0,neu:0,rev:0,costs:0});
+  const N=entries.filter(e=>!e.voided&&e.kind==='new');
+  const asked=entries.filter(e=>!e.voided&&e.source);
+  const agg=(arr,k)=>arr.reduce((m,e)=>{const v=e[k];if(v)m[v]=(m[v]||0)+e.count;return m},{});
+  const nAsked=asked.reduce((a,e)=>a+e.count,0),nNew=N.reduce((a,e)=>a+e.count,0);
+  const yMen=N.filter(e=>e.gender==='m');const yCount=yMen.length;
+  const inY=yMen.filter(e=>e.yeshiva&&e.yeshiva!==Y_NONE).length;
+  const rab=agg(entries.filter(e=>!e.voided&&e.source==='rabbi'&&e.rabbi),'rabbi');
+  const net=T.costs-T.rev;
+  $('#r_out').innerHTML=`
+  <div class="grid g4">${[['ערבים',events.length],['ממוצע לערב',Math.round(T.total/events.length)],['גברים / נשים',`${T.men} / ${T.women}`],['חדשים מכלל הנכנסים',`${T.total?Math.round(T.neu/T.total*100):0}%`],
+    ['הכנסות',nis(T.rev)],['עלויות',nis(T.costs)],['עלות נטו',nis(net)],['עלות נטו לאדם',T.total?nis(net/T.total):'—']].map(x=>`<div class="metric"><div class="k">${x[0]}</div><div class="kv">${x[1]}</div></div>`).join('')}</div>
+  <h2 class="sec">ערב אחר ערב</h2>
+  <div class="card" style="overflow:auto"><table class="tb"><thead><tr><th>תאריך</th><th>רבנים</th><th>נכנסו</th><th>גברים</th><th>נשים</th><th>חדשים</th><th>לפני השיעור השני</th><th>הכנסות</th><th>עלות נטו לאדם</th></tr></thead><tbody>
+  ${per.map(({ev,r})=>`<tr><td>${esc(ev.date)}${ev.status==='open'?' <span class="tag amber">פתוח</span>':''}</td><td>${esc([ev.rabbi1,ev.rabbi2].filter(Boolean).join(' · '))}</td><td>${r.total}</td><td>${r.men}</td><td>${r.women}</td><td>${r.neu}</td><td>${r.time.before.m+r.time.before.f+r.time.first.m+r.time.first.f}</td><td>${nis(r.revenue)}</td><td>${r.total?nis((r.costs-r.revenue)/r.total):'—'}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2 class="sec">איך הגיעו (${nAsked} נשאלו)</h2><div class="card">${bars(agg(asked,'source'),nAsked,k=>label(SOURCES,k))}</div>
+  ${Object.keys(rab).length?`<h2 class="sec">"תלמיד/ה של הרב", לפי רב</h2><div class="card">${bars(rab,Object.values(rab).reduce((a,b)=>a+b,0))}</div>`:''}
+  <h2 class="sec">חדשים לפי אזור (${nNew})</h2><div class="card">${bars(agg(N,'region'),nNew,k=>label(REGIONS,k))}</div>
+  <h2 class="sec">חדשים לפי גיל</h2><div class="card">${bars(agg(N,'age'),nNew,iso)}</div>
+  <h2 class="sec">בחורים חדשים: ישיבה</h2><div class="card"><div style="margin-bottom:8px"><b>${yCount?Math.round(inY/yCount*100):0}%</b> מהבחורים החדשים לומדים בישיבה או במכינה (${inY} מתוך ${yCount}).</div>${bars(agg(yMen,'yeshiva'),yCount)}</div>
+  <h2 class="sec">מתי מגיעים (כל הערבים)</h2><div class="card"><table class="tb"><thead><tr><th></th><th>גברים</th><th>נשים</th></tr></thead><tbody>
+  ${[['before','לפני השיעור הראשון'],['first','בזמן השיעור הראשון'],['second','בזמן השיעור השני']].map(([k,l])=>{const m=per.reduce((a,{r})=>a+r.time[k].m,0),f=per.reduce((a,{r})=>a+r.time[k].f,0);return `<tr><td>${l}</td><td>${m}</td><td>${f}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+
+/* ============ הגדרות ============ */
+async function Settings(){
+  if(!(await needPin())){location.hash='home';return}
+  const s=S.settings;
+  $('#app').innerHTML=`<div class="wrap">${header('הגדרות')}
+  <div class="card"><div class="grid g3 rs">
+    <div><label class="f">מחיר כניסה ברירת מחדל (₪)</label><input class="t" id="s_price" type="number" value="${s.defaultPrice}"></div>
+    <div><label class="f">שעת שיעור ראשון</label><input class="t" id="s_t1" type="time" value="${s.t1}"></div>
+    <div><label class="f">שעת שיעור שני</label><input class="t" id="s_t2" type="time" value="${s.t2}"></div>
+  </div>
+  <label class="f">קוד מנהל (לפתיחה, סגירה, דוחות והגדרות; ריק = בלי קוד)</label><input class="t" id="s_pin" value="${esc(s.managerPin||'')}" inputmode="numeric" placeholder="${s.hasPin?'יש קוד שמור. השאר ריק כדי לא לשנות':''}">
+  <label class="f">קישור תשלום בביט (לא חובה; אם יש, מוצג QR באייפד)</label><input class="t" id="s_bit" value="${esc(s.bitLink)}" dir="ltr">
+  <h2 class="sec">עלויות ברירת מחדל לערב</h2><div class="grid g3 rs">${Object.keys(COST_LABELS).map(k=>`<div><label class="f">${COST_LABELS[k]}</label><input class="t sc" data-c="${k}" type="number" value="${s.costs[k]??0}"></div>`).join('')}</div>
+  <h2 class="sec">רשימת הישיבות (שורה לכל ישיבה)</h2><textarea class="t" id="s_y">${esc(s.yeshivot)}</textarea>
+  <button class="btn primary" id="s_save" style="width:100%;margin-top:14px">שמירה</button></div>
+  ${(IS_GAS||SERVER)?'':`<h2 class="sec">מצב הדגמה</h2><div class="card"><div class="sub">הנתונים נשמרים רק בדפדפן הזה. כדי לראות סנכרון, פותחים את הקופה ואת עמדת הרישום בשתי לשוניות.</div><div class="grid g2" style="margin-top:10px"><button class="btn" id="s_demo">טעינת 4 ערבי דוגמה לדוחות</button><button class="btn danger" id="s_reset">מחיקת כל הנתונים</button></div></div>`}
+  </div>`;
+  $('#s_save').onclick=async()=>{
+    const costs={};document.querySelectorAll('.sc').forEach(i=>costs[i.dataset.c]=Number(i.value)||0);
+    const ns={defaultPrice:Number($('#s_price').value)||0,t1:$('#s_t1').value,t2:$('#s_t2').value,managerPin:$('#s_pin').value.trim()||(s.hasPin?S.pin:''),bitLink:$('#s_bit').value.trim(),costs,yeshivot:$('#s_y').value};
+    try{await api('saveSettings',S.pin,ns);S.settings=Object.assign({},ns,{hasPin:!!ns.managerPin});S.pin=ns.managerPin;sessionStorage.setItem('tk_pin',S.pin);toast('ההגדרות נשמרו')}catch(e){alert(e.message)}
+  };
+  if(!IS_GAS&&!SERVER){
+    $('#s_reset').onclick=async()=>{if(await ask('למחוק את כל נתוני ההדגמה?')){LocalBackend.resetAll();S.event=null;S.entries=[];S.queue=[];toast('נמחק');location.hash='home'}};
+    $('#s_demo').onclick=()=>{seedDemo();toast('נטענו ערבי דוגמה');location.hash='report'};
+  }
+}
+function seedDemo(){
+  const db=LocalBackend._db();const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const ys=DEFAULT_YESHIVOT.split('\n');const rabbis=[['הרב א׳','הרב ב׳'],['הרב ג׳','הרב ד׳'],['הרב ה׳','הרב ו׳'],['הרב ז׳','הרב ח׳']];
+  for(let w=4;w>=1;w--){
+    const dt=new Date(Date.now()-w*7*864e5);const date=new Date(dt-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const ev={id:uid(),date,price:15,rabbi1:rabbis[w-1][0],rabbi2:rabbis[w-1][1],t1:'21:15',t2:'22:15',status:'closed',costs:Object.assign({},DEFAULT_SETTINGS.costs),close:{}};
+    db.events.push(ev);
+    const n=200+Math.floor(Math.random()*80);
+    for(let i=0;i<n;i++){
+      const isNew=Math.random()<.13,g=Math.random()<.4?'m':'f';
+      const base=new Date(date+'T20:50:00');const ts=base.getTime()+Math.floor(Math.pow(Math.random(),.8)*100)*6e4;
+      const pay=rnd(['cash','cash','bit','bit','credit','credit','credit','free']);
+      const src=rnd(['wa_group','wa_group','wa_group','friend','friend','wa_status','instagram','rabbi','tiktok','facebook']);
+      db.entries.push({id:uid(),eventId:ev.id,ts,device:'DEMO',station:isNew?'kiosk':g,count:1,kind:isNew?'new':'returning',gender:g,
+        source:isNew?src:'',rabbi:isNew&&src==='rabbi'?rnd([ev.rabbi1,ev.rabbi2]):'',region:isNew?rnd(['center','center','center','north','south']):'',age:isNew?rnd(['18–21','18–21','22–25','22–25','26–30','עד 18','31–40']):'',
+        yeshiva:isNew&&g==='m'?rnd([...ys.slice(0,12),'מכינה קדם צבאית',Y_NONE,Y_NONE]):'',payIntent:'',payMethod:pay,amount:pay==='free'?0:15,paidTs:ts,code:'',voided:false,updatedTs:ts});
+    }
+  }
+  LocalBackend._w(db);
+}
+
+/* ============ אתחול ============ */
+(async function init(){
+  try{const b=await api('getBootstrap');S.settings=Object.assign({},DEFAULT_SETTINGS,b.settings);S.event=b.event;if(S.event&&!(SERVER&&location.hash==='#join')){const r=await api('getEventState',S.event.id);S.entries=r.entries}}catch(e){S.online=false}
+  route();
+})();
+</script>
+</body>
+</html>
